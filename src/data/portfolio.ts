@@ -25,6 +25,7 @@ export interface ProjectItem {
   architectureFlow: string[];
   highlights: string[];
   techStack: string[];
+  liveUrl?: string;
 }
 
 export interface SkillCategory {
@@ -193,6 +194,34 @@ export const PROJECTS: ProjectItem[] = [
       "Combined MapmyIndia route/traffic GeoJSON, ChromaDB retrieval, Parakeet ASR, and Magpie TTS for hands-free, voice-first interaction.",
     ],
     techStack: ["LangGraph", "ReAct", "Parakeet ASR", "Magpie TTS", "MapmyIndia GeoJSON", "ChromaDB", "WebSocket"],
+  },
+  {
+    id: "teamflow-ai",
+    title: "TeamFlow",
+    subtitle: "AI-Assisted Team & Project Workspace",
+    category: "Full-Stack AI App",
+    accent: "cyan",
+    liveUrl: "https://teamflow-ai-navy.vercel.app/",
+    description:
+      "Full-stack team and project management workspace with password-protected multi-tenant onboarding, role-based permissions, workload/delivery analytics, an integrated Assistant, and an isolated in-memory Portfolio Demo Sandbox.",
+    metrics: [
+      { value: "6 Roles", label: "RBAC Permission Views" },
+      { value: "Neon DB", label: "Isolated Demo Sandbox" },
+      { value: "⌘K", label: "Global Command Search" },
+      { value: "Live", label: "Deployed on Vercel" },
+    ],
+    architectureFlow: [
+      "Password-Protected Workspace Onboarding",
+      "Isolated In-Memory Sandbox vs. Live Neon DB",
+      "RBAC Role-Scope Simulator (6 Permission Levels)",
+      "Delivery, Capacity & Audit Log Analytics",
+    ],
+    highlights: [
+      "Built a full workspace overview with Teams, Projects, Active Tasks, Calendar & Leave, People & Roles, Automations, Reports, and Audit Log.",
+      "Implemented an isolated in-memory Portfolio Demo Sandbox alongside live Neon database persistence so visitors can explore safely without mutating production data.",
+      "Added a live Preview Role Scope switcher (Owner, Admin, Manager, Team Lead, Member, Viewer), ⌘K global search, workload vs. capacity tracking, and an integrated Assistant.",
+    ],
+    techStack: ["Next.js", "TypeScript", "Neon DB", "RBAC", "Workspace Analytics", "Vercel"],
   },
 ];
 

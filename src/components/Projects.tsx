@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 
 export function Projects() {
@@ -143,15 +143,28 @@ export function Projects() {
                           </ul>
                         </div>
 
-                        <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.07] pt-4">
-                          {project.techStack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="border border-white/10 px-2.5 py-1 font-mono text-xs text-zinc-400"
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-4">
+                          <div className="flex flex-wrap gap-2">
+                            {project.techStack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="border border-white/10 px-2.5 py-1 font-mono text-xs text-zinc-400"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 border border-[#ff5c28]/40 bg-[#ff5c28]/10 px-3 py-1 font-mono text-xs text-[#ff5c28] transition-colors hover:bg-[#ff5c28] hover:text-zinc-950"
                             >
-                              {tech}
-                            </span>
-                          ))}
+                              <span>Live App</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
