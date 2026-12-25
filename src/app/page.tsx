@@ -7,7 +7,7 @@ import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
-    <div className="bg-grain relative min-h-screen bg-[#09090b]">
+    <div className="relative min-h-screen bg-[#0f1012]">
       <Navbar />
       <main>
         <Hero />

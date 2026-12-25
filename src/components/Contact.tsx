@@ -22,42 +22,38 @@ export function Contact() {
   return (
     <footer
       id="contact"
-      className="mx-auto max-w-6xl border-t border-white/[0.09] px-5 pt-20 pb-14 sm:px-8 lg:pt-24"
+      className="mx-auto max-w-6xl border-t border-[#26292e] px-5 pt-20 pb-14 sm:px-8 lg:pt-24"
     >
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#ff5c28]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#ff3b30]">
             Contact
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100 sm:text-4xl">
-            Let&apos;s build something{" "}
-            <span className="font-serif font-normal italic text-zinc-300">
-              reliable
-            </span>
-            .
+          <h2 className="mt-2.5 text-[27px] font-semibold tracking-[-0.018em] text-white">
+            Get in Touch
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#9da3ab]">
             Based in {PROFILE.location}. Open to AI Engineering roles, RAG &amp;
-            agentic architecture consulting, and open-source collaboration.
+            agentic architecture, and open-source collaboration.
           </p>
         </div>
 
-        <div className="divide-y divide-white/[0.09] border-y border-white/[0.09] lg:col-span-6">
+        <div className="divide-y divide-[#26292e] border-y border-[#26292e] lg:col-span-6">
           <div className="flex items-center justify-between gap-4 py-4">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="font-mono text-sm text-zinc-200 transition-colors hover:text-[#ff5c28]"
+              className="font-mono text-sm text-[#e8eaed] transition-colors hover:text-[#ff3b30]"
             >
               {PROFILE.email}
             </a>
             <button
               type="button"
               onClick={() => handleCopy(PROFILE.email, "email")}
-              className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1 font-mono text-xs text-zinc-400 transition-colors hover:border-white/30 hover:text-zinc-100"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#363a41] bg-[#121316] px-2.5 py-1 font-mono text-xs text-[#9da3ab] transition-colors hover:border-[#ff3b30] hover:text-white"
             >
               {copiedField === "email" ? (
                 <>
-                  <Check className="h-3 w-3 text-[#ff5c28]" />
+                  <Check className="h-3 w-3 text-[#c6f24e]" />
                   <span>Copied</span>
                 </>
               ) : (
@@ -72,18 +68,18 @@ export function Contact() {
           <div className="flex items-center justify-between gap-4 py-4">
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-              className="font-mono text-sm text-zinc-200 transition-colors hover:text-[#ff5c28]"
+              className="font-mono text-sm text-[#e8eaed] transition-colors hover:text-[#ff3b30]"
             >
               {PROFILE.phone}
             </a>
             <button
               type="button"
               onClick={() => handleCopy(PROFILE.phone, "phone")}
-              className="inline-flex items-center gap-1.5 border border-white/10 px-2.5 py-1 font-mono text-xs text-zinc-400 transition-colors hover:border-white/30 hover:text-zinc-100"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#363a41] bg-[#121316] px-2.5 py-1 font-mono text-xs text-[#9da3ab] transition-colors hover:border-[#ff3b30] hover:text-white"
             >
               {copiedField === "phone" ? (
                 <>
-                  <Check className="h-3 w-3 text-[#ff5c28]" />
+                  <Check className="h-3 w-3 text-[#c6f24e]" />
                   <span>Copied</span>
                 </>
               ) : (
@@ -100,7 +96,7 @@ export function Contact() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-[#ff5c28]"
+              className="inline-flex items-center gap-1 text-[#e8eaed] transition-colors hover:text-[#ff3b30]"
             >
               <span>LinkedIn</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -109,7 +105,7 @@ export function Contact() {
               href={PROFILE.prLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-[#ff5c28]"
+              className="inline-flex items-center gap-1 text-[#e8eaed] transition-colors hover:text-[#ff3b30]"
             >
               <span>IBM CUGA PR #492</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,7 +114,7 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col items-start justify-between gap-2 border-t border-white/[0.06] pt-6 font-mono text-xs text-zinc-600 sm:flex-row sm:items-center">
+      <div className="mt-14 flex flex-col items-start justify-between gap-2 border-t border-[#26292e] pt-6 font-mono text-xs text-[#9da3ab] sm:flex-row sm:items-center">
         <span>© 2026 {PROFILE.name}</span>
         <span>{PROFILE.location}</span>
       </div>

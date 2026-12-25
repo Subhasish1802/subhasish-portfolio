@@ -8,64 +8,69 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl border-t border-white/[0.09] px-5 py-20 sm:px-8 lg:py-24"
+      className="mx-auto max-w-6xl border-t border-[#26292e] px-5 py-20 sm:px-8 lg:py-24"
     >
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#ff5c28]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#ff3b30]">
             Experience &amp; Open Source
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100">
+          <h2 className="mt-2.5 text-[27px] font-semibold tracking-[-0.018em] text-white">
             Track Record
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-3 text-sm leading-relaxed text-[#9da3ab]">
             Owning production AI backends end to end and contributing
             observability and testing upstream.
           </p>
         </div>
 
-        <div className="divide-y divide-white/[0.09] lg:col-span-8">
+        <div className="divide-y divide-[#26292e] border-y border-[#26292e] lg:col-span-8">
           {EXPERIENCES.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="py-8 first:pt-0 last:pb-0"
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="py-7"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <h3 className="text-xl font-semibold text-zinc-100">
+                  <h3 className="text-lg font-semibold text-white">
                     {item.role}
                   </h3>
-                  <p className="mt-1 text-sm text-zinc-400">
-                    <span className="text-zinc-200">{item.organization}</span>
-                    <span className="mx-2 text-zinc-600">·</span>
+                  <p className="mt-1 text-sm text-[#9da3ab]">
+                    <span className="text-[#e8eaed]">{item.organization}</span>
+                    <span className="mx-2 text-[#363a41]">·</span>
                     <span>{item.location}</span>
                   </p>
                 </div>
-                <span className="font-mono text-xs text-zinc-500">
+                <span className="font-mono text-xs text-[#9da3ab] tabular-nums">
                   {item.period}
                 </span>
               </div>
 
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-4 space-y-2">
                 {item.highlights.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-400"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#9da3ab]"
                   >
-                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#ff5c28]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#ff3b30]" />
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-zinc-500">
+                <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9da3ab]">
                   {item.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
+                    <span
+                      key={tag}
+                      className="rounded-[2px] border border-[#26292e] bg-[#121316] px-2 py-0.5"
+                    >
+                      {tag}
+                    </span>
                   ))}
                 </div>
 
@@ -74,7 +79,7 @@ export function Experience() {
                     href={item.link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#ff5c28] transition-opacity hover:opacity-80"
+                    className="inline-flex items-center gap-1 font-mono text-xs text-[#ff3b30] transition-opacity hover:opacity-80"
                   >
                     <span>{item.link.label}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

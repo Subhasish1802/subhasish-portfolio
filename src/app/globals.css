@@ -1,19 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: rgba(255, 255, 255, 0.09);
-  --accent: #ff5c28;
+  --deep: #0a0b0d;
+  --stage: #0f1012;
+  --paper: #121316;
+  --sheet: #17191c;
+  --raise: #1a1c20;
+  --line: #26292e;
+  --edge: #363a41;
+  --ink: #e8eaed;
+  --mist: #9da3ab;
+  --coral: #ff3b30;
+
+  /* Semantic data-type glows */
+  --photo: #ffb057;
+  --vector: #3fe0cf;
+  --doc: #74a7ff;
+  --id: #f2f3f5;
+  --answer: #c6f24e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif);
+  --color-background: var(--stage);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-mono);
 }
 
 html {
@@ -22,15 +33,47 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* Tactile matte film grain */
-.bg-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+/* Precision node illumination used by Canvas particle rails */
+.rail-node {
+  background: #101215;
+  border: 1px solid #363a41;
+  border-radius: 3px;
+  transition:
+    border-color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rail-node.lit {
+  border-color: var(--node-color, #ff3b30);
+  box-shadow:
+    0 0 22px -3px var(--node-color, #ff3b30),
+    inset 0 0 14px -6px var(--node-color, #ff3b30);
+  color: #ffffff;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(180px);
+    opacity: 0.2;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite alternate;
 }
 
 ::-webkit-scrollbar {
@@ -38,18 +81,24 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--edge);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5c28;
+  background: var(--coral);
 }
 
 ::selection {
-  background: #ff5c28;
-  color: #09090b;
+  background: var(--coral);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep {
+    animation: none;
+  }
 }
