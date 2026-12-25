@@ -1,4 +1,3 @@
-import { NeuralBackground } from "@/components/NeuralBackground";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Experience } from "@/components/Experience";
@@ -8,16 +7,15 @@ import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen">
-      <NeuralBackground />
+    <div className="bg-grain relative min-h-screen bg-[#09090b]">
       <Navbar />
       <main>
         <Hero />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
-        <Contact />
       </main>
+      <Contact />
     </div>
   );
 }

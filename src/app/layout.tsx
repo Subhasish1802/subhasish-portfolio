@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,26 +12,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "Subhasish Padhi — AI Engineer | Generative AI, Agentic Systems & Voice AI",
+  title: "Subhasish Padhi — AI Engineer",
   description:
-    "Portfolio of Subhasish Padhi, AI Engineer specializing in production RAG platforms, LangGraph & IBM CUGA multi-agent orchestration, and real-time multilingual Voice AI.",
-  keywords: [
-    "Subhasish Padhi",
-    "AI Engineer",
-    "Generative AI",
-    "RAG",
-    "LangGraph",
-    "IBM CUGA",
-    "Voice AI",
-    "FastAPI",
-    "ChromaDB",
-    "Neo4j",
-  ],
+    "AI Engineer building production RAG platforms, governed multi-agent systems (LangGraph, IBM CUGA), and real-time Voice AI.",
   openGraph: {
     title: "Subhasish Padhi — AI Engineer",
     description:
-      "Taking Generative AI solutions from idea to production: hybrid RAG, governed multi-agent workflows, and real-time speech-to-speech systems.",
+      "Production RAG, governed multi-agent orchestration, and real-time multilingual Voice AI.",
     type: "website",
   },
 };
@@ -40,9 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#05070e] text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#09090b] text-zinc-100">
         {children}
       </body>
     </html>

@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { Menu, X, Terminal } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
+  { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -17,102 +16,97 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 200,
+    damping: 30,
     restDelta: 0.001,
   });
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      {/* Scroll progress indicator */}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] origin-left bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500"
+        className="h-[2px] origin-left bg-[#ff5c28]"
       />
 
-      <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+        <a
+          href="#about"
+          className="flex items-center gap-3 text-sm font-medium tracking-tight text-zinc-100"
+        >
+          <span className="h-2 w-2 rounded-full bg-[#ff5c28]" />
+          <span>{PROFILE.name}</span>
+          <span className="hidden font-mono text-xs text-zinc-500 sm:inline">
+            / AI Engineer
+          </span>
+        </a>
+
         <nav
           aria-label="Primary Navigation"
-          className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#080c17]/75 px-4 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6"
+          className="hidden items-center gap-7 md:flex"
         >
-          <a
-            href="#about"
-            className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-100"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 transition-colors group-hover:border-cyan-400/60 group-hover:bg-cyan-500/20">
-              <Terminal className="h-4 w-4" />
-            </span>
-            <span className="font-mono text-xs tracking-wider text-slate-200 sm:text-sm">
-              {PROFILE.initials}
-              <span className="text-cyan-400">.ai</span>
-            </span>
-          </a>
-
-          {/* Desktop links */}
-          <div className="hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3.5 py-1.5 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-cyan-300"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="hidden items-center gap-3 md:flex">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {PROFILE.location}
-            </span>
+          {NAV_LINKS.map((item) => (
             <a
-              href="#contact"
-              className="rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.28)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+              key={item.href}
+              href={item.href}
+              className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
             >
-              Hire / Connect
+              {item.label}
             </a>
-          </div>
-
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 md:hidden"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          ))}
         </nav>
 
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18 }}
-              className="mt-2 rounded-2xl border border-white/10 bg-[#080c17]/95 p-4 shadow-2xl backdrop-blur-xl md:hidden"
-            >
-              <div className="flex flex-col gap-1">
-                {NAV_LINKS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-cyan-300"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div className="hidden items-center gap-4 md:flex">
+          <a
+            href={PROFILE.prLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-mono text-xs text-zinc-400 transition-colors hover:text-[#ff5c28]"
+          >
+            <span>PR #492</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="border border-white/15 px-3.5 py-1.5 text-xs font-medium text-zinc-100 transition-colors hover:border-[#ff5c28] hover:bg-[#ff5c28] hover:text-zinc-950"
+          >
+            Email me
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="flex h-8 w-8 items-center justify-center border border-white/15 text-zinc-200 md:hidden"
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/[0.08] bg-[#09090b] md:hidden"
+          >
+            <div className="flex flex-col px-5 py-4">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="border-b border-white/[0.06] py-3 text-sm text-zinc-300 last:border-b-0"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

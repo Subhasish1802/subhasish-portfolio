@@ -1,250 +1,221 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  GitPullRequest,
-  Sparkles,
-  Cpu,
-  Database,
-  ShieldCheck,
-  Radio,
-} from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { SpotlightCard } from "./MotionPrimitives";
 
-const PIPELINE_STEPS = [
+const FOCUS_AREAS = [
   {
-    id: "ingest",
-    label: "Multimodal / Voice Ingress",
-    detail: "Parakeet ASR · WebSocket · OCR/Vision",
-    icon: Radio,
-    color: "text-cyan-300 border-cyan-400/30 bg-cyan-500/10",
+    id: "rag",
+    index: "01",
+    label: "Hybrid RAG",
+    headline: "Dense + Graph + FTS5 Retrieval at Scale",
+    detail:
+      "Built ECI-GPT end to end for 20 Election Commission officials: 331,899 searchable units across 23,207 document versions, OCR/vision PDF ingestion, and source-cited answers under 5 seconds.",
+    specs: [
+      ["Index Scale", "331,899 units / 26,477 files"],
+      ["Retrieval", "ChromaDB + Neo4j + SQLite FTS5"],
+      ["Latency", "< 5s with no-answer fallback"],
+    ],
   },
   {
-    id: "retrieve",
-    label: "Hybrid Graph + Vector RAG",
-    detail: "ChromaDB + Neo4j + SQLite FTS5 · Reranker",
-    icon: Database,
-    color: "text-sky-300 border-sky-400/30 bg-sky-500/10",
+    id: "agents",
+    index: "02",
+    label: "Agentic Systems",
+    headline: "Policy-Governed Multi-Agent Orchestration",
+    detail:
+      "Shipped Krishi Saathi using IBM CUGA (12 policies, 5 typed contracts) + ReAct fallback, and contributed typed policy observability to IBM CUGA Agent SDK (merged PR #492).",
+    specs: [
+      ["Orchestration", "LangGraph Subgraphs & IBM CUGA"],
+      ["Observability", "Langfuse + OpenTelemetry"],
+      ["Open Source", "cuga-agent PR #492 merged"],
+    ],
   },
   {
-    id: "orchestrate",
-    label: "Policy-Governed Agent Layer",
-    detail: "LangGraph Subgraphs · IBM CUGA · 12 Policies",
-    icon: ShieldCheck,
-    color: "text-violet-300 border-violet-400/30 bg-violet-500/10",
-  },
-  {
-    id: "deliver",
-    label: "Grounded Output & Telemetry",
-    detail: "Source Citations · Langfuse · Magpie TTS",
-    icon: Cpu,
-    color: "text-emerald-300 border-emerald-400/30 bg-emerald-500/10",
+    id: "voice",
+    index: "03",
+    label: "Voice AI",
+    headline: "Real-Time Multilingual Speech-to-Speech",
+    detail:
+      "Integrated Parakeet ASR and Magpie TTS over WebSocket bridges for hands-free in-cabin EV assistants and English/Telugu agricultural decision support.",
+    specs: [
+      ["Speech Pipeline", "Parakeet ASR ↔ WebSocket ↔ Magpie TTS"],
+      ["Languages", "English & Telugu"],
+      ["Domain", "In-Car EV & Agri Decision Support"],
+    ],
   },
 ];
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [activeStep, setActiveStep] = useState(0);
-
-  useEffect(() => {
-    const roleTimer = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % PROFILE.cyclingRoles.length);
-    }, 2800);
-
-    const stepTimer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % PIPELINE_STEPS.length);
-    }, 2000);
-
-    return () => {
-      clearInterval(roleTimer);
-      clearInterval(stepTimer);
-    };
-  }, []);
+  const [activeId, setActiveId] = useState("rag");
+  const active = FOCUS_AREAS.find((f) => f.id === activeId) ?? FOCUS_AREAS[0];
 
   return (
     <section
       id="about"
-      className="relative mx-auto max-w-6xl px-4 pt-32 pb-20 sm:px-6 lg:pt-40 lg:pb-24"
+      className="mx-auto max-w-6xl px-5 pt-28 pb-20 sm:px-8 lg:pt-36 lg:pb-28"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12">
-        {/* Left column */}
+      {/* Top metadata bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45 }}
+        className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.09] pb-5 font-mono text-xs text-zinc-400"
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-[#ff5c28]">BENGALURU, IN</span>
+          <span className="text-zinc-700">·</span>
+          <span>AI ENGINEER @ NXTGEN CLOUD</span>
+        </div>
+        <div className="flex items-center gap-4">
+          <a
+            href={PROFILE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-zinc-100"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+          <a
+            href={PROFILE.prLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 transition-colors hover:text-zinc-100"
+          >
+            <span>IBM CUGA PR #492</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        </div>
+      </motion.div>
+
+      {/* Main editorial headline */}
+      <div className="mt-12 lg:mt-16">
+        <div className="overflow-hidden">
+          <motion.h1
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl leading-[1.04] font-semibold tracking-tight text-zinc-100 sm:text-6xl lg:text-[4.5rem]"
+          >
+            Taking{" "}
+            <span className="font-serif font-normal italic text-zinc-300">
+              Generative AI
+            </span>{" "}
+            from
+          </motion.h1>
+        </div>
+        <div className="overflow-hidden">
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-4xl leading-[1.04] font-semibold tracking-tight text-zinc-100 sm:text-6xl lg:text-[4.5rem]"
+          >
+            prototype to{" "}
+            <span className="text-[#ff5c28]">production</span>.
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Asymmetric two-column split */}
+      <div className="mt-12 grid gap-10 border-t border-white/[0.09] pt-10 lg:grid-cols-12 lg:gap-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="lg:col-span-7"
+          transition={{ duration: 0.55, delay: 0.2 }}
+          className="flex flex-col justify-between lg:col-span-5"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1.5 font-mono text-xs text-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.15)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>{PROFILE.tagline}</span>
-          </div>
-
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[3.75rem] lg:leading-[1.08]">
-            Hi, I&apos;m{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-              {PROFILE.name}
-            </span>
-          </h1>
-
-          {/* Cycling specialty line */}
-          <div className="mt-4 flex h-9 items-center gap-2.5 text-lg font-medium text-slate-300 sm:text-xl">
-            <span className="font-mono text-sm text-cyan-400">&gt;</span>
-            <span>Architecting</span>
-            <div className="relative h-8 flex-1 overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={PROFILE.cyclingRoles[roleIndex]}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="absolute inset-0 flex items-center font-semibold text-white"
-                >
-                  {PROFILE.cyclingRoles[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p className="text-base leading-relaxed text-zinc-400 sm:text-lg">
             {PROFILE.summary}
           </p>
 
-          {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.28)] transition-all hover:scale-[1.02] hover:shadow-[0_0_36px_rgba(139,92,246,0.38)] active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 bg-zinc-100 px-5 py-3 text-sm font-medium text-zinc-950 transition-colors hover:bg-[#ff5c28]"
             >
-              <span>Explore Selected Work</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span>Selected Work</span>
+              <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </a>
-
             <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-white"
+              href="#contact"
+              className="border border-white/15 px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/40 hover:text-white"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-4 w-4 text-cyan-300"
-              >
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={PROFILE.prLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-slate-200 backdrop-blur-md transition-colors hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-white"
-            >
-              <GitPullRequest className="h-4 w-4 text-violet-300" />
-              <span>IBM CUGA PR #492</span>
+              Get in touch
             </a>
           </div>
         </motion.div>
 
-        {/* Right column: Animated Architecture Telemetry Card */}
+        {/* Interactive Systems Spec Switcher */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
-          className="lg:col-span-5"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.28 }}
+          className="border border-white/[0.1] bg-zinc-950/60 lg:col-span-7"
         >
-          <SpotlightCard
-            className="p-5 sm:p-6"
-            spotlightColor="rgba(139, 92, 246, 0.16)"
-          >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                <span className="ml-2 font-mono text-xs text-slate-400">
-                  agent_runtime.pipeline
-                </span>
-              </div>
-              <span className="rounded-md border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
-                PRODUCTION
-              </span>
-            </div>
+          <div className="grid grid-cols-3 border-b border-white/[0.09]">
+            {FOCUS_AREAS.map((area) => {
+              const isSelected = area.id === activeId;
+              return (
+                <button
+                  key={area.id}
+                  type="button"
+                  onClick={() => setActiveId(area.id)}
+                  className={`relative flex items-center justify-between border-r border-white/[0.09] px-4 py-3 text-left font-mono text-xs transition-colors last:border-r-0 ${
+                    isSelected
+                      ? "bg-white/[0.04] text-zinc-100"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  <span>
+                    <span className="mr-1.5 text-[#ff5c28]">{area.index}</span>
+                    {area.label}
+                  </span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="hero-spec-indicator"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ff5c28]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-            <div className="mt-5 space-y-3">
-              {PIPELINE_STEPS.map((step, index) => {
-                const Icon = step.icon;
-                const isActive = activeStep === index;
-                return (
-                  <motion.div
-                    key={step.id}
-                    animate={{
-                      scale: isActive ? 1.015 : 1,
-                      borderColor: isActive
-                        ? "rgba(34, 211, 238, 0.45)"
-                        : "rgba(255, 255, 255, 0.08)",
-                      backgroundColor: isActive
-                        ? "rgba(15, 23, 42, 0.85)"
-                        : "rgba(15, 23, 42, 0.35)",
-                    }}
-                    transition={{ duration: 0.3 }}
-                    className="relative flex items-center gap-3.5 rounded-xl border p-3.5"
-                  >
+          <div className="p-6 sm:p-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22 }}
+              >
+                <h2 className="text-lg font-semibold text-zinc-100 sm:text-xl">
+                  {active.headline}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                  {active.detail}
+                </p>
+
+                <dl className="mt-6 divide-y divide-white/[0.07] border-t border-white/[0.07]">
+                  {active.specs.map(([key, val]) => (
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${step.color}`}
+                      key={key}
+                      className="flex flex-wrap items-baseline justify-between gap-2 py-2.5 font-mono text-xs"
                     >
-                      <Icon className="h-4 w-4" />
+                      <dt className="text-zinc-500">{key}</dt>
+                      <dd className="text-zinc-200">{val}</dd>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-sm font-semibold text-slate-100">
-                          {step.label}
-                        </p>
-                        {isActive && (
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
-                        )}
-                      </div>
-                      <p className="mt-0.5 truncate font-mono text-xs text-slate-400">
-                        {step.detail}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 font-mono text-xs text-slate-400">
-              <span>Fallback: Deterministic + ReAct</span>
-              <span className="text-cyan-300">P95 &lt; 5.0s</span>
-            </div>
-          </SpotlightCard>
+                  ))}
+                </dl>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </motion.div>
       </div>
-
-      {/* Metrics Strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.25 }}
-        className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4"
-      >
-        {PROFILE.heroStats.map((stat) => (
-          <SpotlightCard key={stat.label} className="p-4 sm:p-5">
-            <p className="font-mono text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-xs font-medium text-slate-400 sm:text-sm">
-              {stat.label}
-            </p>
-          </SpotlightCard>
-        ))}
-      </motion.div>
     </section>
   );
 }

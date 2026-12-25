@@ -1,114 +1,89 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, GitPullRequest, GraduationCap, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
-import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 
 export function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24"
+      className="mx-auto max-w-6xl border-t border-white/[0.09] px-5 py-20 sm:px-8 lg:py-24"
     >
-      <SectionHeading
-        eyebrow="Experience & Open Source"
-        title="Shipping Production AI & Upstream Tooling"
-        description="From enterprise RAG and real-time voice bridges at NxtGen Cloud Technologies to merged policy-observability features in IBM's CUGA Agent SDK."
-      />
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#ff5c28]">
+            Experience &amp; Open Source
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-100">
+            Track Record
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Owning production AI backends end to end and contributing
+            observability and testing upstream.
+          </p>
+        </div>
 
-      <div className="relative space-y-8 before:absolute before:top-2 before:bottom-2 before:left-[19px] before:w-[2px] before:bg-gradient-to-b before:from-cyan-400/60 before:via-violet-500/40 before:to-transparent md:before:left-6">
-        {EXPERIENCES.map((item, idx) => {
-          const Icon =
-            item.type === "work"
-              ? Briefcase
-              : item.type === "opensource"
-                ? GitPullRequest
-                : GraduationCap;
-
-          const iconColor =
-            item.type === "work"
-              ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.28)]"
-              : item.type === "opensource"
-                ? "border-violet-400/50 bg-violet-500/15 text-violet-300 shadow-[0_0_18px_rgba(139,92,246,0.28)]"
-                : "border-emerald-400/50 bg-emerald-500/15 text-emerald-300 shadow-[0_0_18px_rgba(16,185,129,0.24)]";
-
-          return (
-            <motion.div
+        <div className="divide-y divide-white/[0.09] lg:col-span-8">
+          {EXPERIENCES.map((item, idx) => (
+            <motion.article
               key={item.id}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="relative pl-12 md:pl-16"
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className="py-8 first:pt-0 last:pb-0"
             >
-              {/* Timeline icon node */}
-              <div
-                className={`absolute top-5 left-0 flex h-10 w-10 items-center justify-center rounded-xl border backdrop-blur-md md:h-12 md:w-12 ${iconColor}`}
-              >
-                <Icon className="h-4 w-4 md:h-5 md:w-5" />
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 className="text-xl font-semibold text-zinc-100">
+                    {item.role}
+                  </h3>
+                  <p className="mt-1 text-sm text-zinc-400">
+                    <span className="text-zinc-200">{item.organization}</span>
+                    <span className="mx-2 text-zinc-600">·</span>
+                    <span>{item.location}</span>
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-zinc-500">
+                  {item.period}
+                </span>
               </div>
 
-              <SpotlightCard className="p-6 sm:p-7">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-xl font-bold text-white">{item.role}</h3>
-                    <p className="mt-0.5 text-sm font-medium text-cyan-300">
-                      {item.organization}
-                      <span className="text-slate-500"> · </span>
-                      <span className="text-slate-400">{item.location}</span>
-                    </p>
-                  </div>
+              <ul className="mt-5 space-y-2.5">
+                {item.highlights.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-400"
+                  >
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#ff5c28]" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
 
-                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-slate-300">
-                    {item.period}
-                  </span>
-                </div>
-
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  {item.summary}
-                </p>
-
-                <ul className="mt-4 space-y-2.5">
-                  {item.highlights.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-400"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80" />
-                      <span>{point}</span>
-                    </li>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-zinc-500">
+                  {item.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
                   ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-                  <div className="flex flex-wrap gap-2">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {item.link && (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-violet-400/35 bg-violet-500/15 px-3 py-1.5 text-xs font-semibold text-violet-200 transition-colors hover:border-violet-400/60 hover:bg-violet-500/25"
-                    >
-                      <span>{item.link.label}</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
                 </div>
-              </SpotlightCard>
-            </motion.div>
-          );
-        })}
+
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-xs text-[#ff5c28] transition-opacity hover:opacity-80"
+                  >
+                    <span>{item.link.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
