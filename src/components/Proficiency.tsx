@@ -1,43 +1,54 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTheme } from "@/contexts/ThemeContext";
+import { DisplayLottie } from "./DisplayLottie";
+import buildAnimation from "@/assets/lottie/build.json";
 
-const PROFICIENCIES = [
-  { label: "Generative AI & Hybrid RAG", level: 94 },
-  { label: "Agentic Workflows (LangGraph / IBM CUGA)", level: 92 },
-  { label: "Voice AI & Real-Time WebSockets", level: 90 },
-  { label: "Backend, Observability & Full-Stack", level: 86 },
+const TECH_STACK = [
+  { Stack: "Generative AI & Hybrid RAG", progressPercentage: "94%" },
+  { Stack: "Agentic AI (LangGraph / IBM CUGA)", progressPercentage: "92%" },
+  { Stack: "Voice AI & Real-Time WebSockets", progressPercentage: "90%" },
+  { Stack: "Backend, Observability & Full-Stack", progressPercentage: "86%" },
 ];
 
 export function Proficiency() {
+  const { isDark } = useTheme();
+
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-      <div className="grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.9 }}
+      className="mx-auto mt-10 w-[90%] px-2.5 py-5"
+    >
+      <div className="flex flex-col items-center gap-10 lg:flex-row">
+        <div className="w-full flex-1">
+          <h2
+            className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
+              isDark ? "text-white" : "text-black"
+            }`}
+          >
             Proficiency
           </h2>
 
-          <div className="mt-8 space-y-6">
-            {PROFICIENCIES.map((item, idx) => (
-              <div key={item.label}>
-                <div className="mb-2 flex items-center justify-between text-sm font-medium">
-                  <span className="text-[#e2e8f0]">{item.label}</span>
-                  <span className="font-mono text-xs text-[#b5bfd4]">
-                    {item.level}%
-                  </span>
-                </div>
-                <div className="h-4 w-full overflow-hidden rounded-full bg-[#252c3f]">
-                  <motion.div
+          <div className="mt-6 space-y-6">
+            {TECH_STACK.map((exp, idx) => (
+              <div key={exp.Stack}>
+                <p
+                  className={`mb-2 text-lg font-medium ${
+                    isDark ? "text-white" : "text-black"
+                  }`}
+                >
+                  {exp.Stack}
+                </p>
+                <div className="meter">
+                  <motion.span
                     initial={{ width: 0 }}
-                    whileInView={{ width: `${item.level}%` }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{
-                      duration: 0.9,
-                      delay: idx * 0.1,
-                      ease: "easeOut",
-                    }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#55198b] to-[#6c63ff]"
+                    whileInView={{ width: exp.progressPercentage }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: idx * 0.12 }}
                   />
                 </div>
               </div>
@@ -45,38 +56,10 @@ export function Proficiency() {
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
-          className="hidden lg:col-span-5 lg:block"
-        >
-          <div className="rounded-2xl border border-white/10 bg-[#1e2433] p-6 shadow-xl">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#8c43ff]">
-              Production Highlights
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-4">
-              {[
-                { val: "331,899", sub: "Searchable RAG Units" },
-                { val: "< 5s", sub: "Cited Query Latency" },
-                { val: "100K–500K+", sub: "Neo4j + Chroma Corpora" },
-                { val: "PR #492", sub: "IBM CUGA Merged" },
-              ].map((stat) => (
-                <div
-                  key={stat.sub}
-                  className="rounded-xl bg-[#171c28] p-4"
-                >
-                  <p className="font-mono text-xl font-bold text-white">
-                    {stat.val}
-                  </p>
-                  <p className="mt-1 text-xs text-[#b5bfd4]">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        <div className="w-full flex-1">
+          <DisplayLottie animationData={buildAnimation} />
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

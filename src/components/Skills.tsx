@@ -1,170 +1,108 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTheme } from "@/contexts/ThemeContext";
+import { DisplayLottie } from "./DisplayLottie";
+import codingPerson from "@/assets/lottie/codingPerson.json";
 
-const TECH_BADGES = [
-  "Python",
-  "FastAPI",
-  "LangGraph",
-  "LangChain",
-  "IBM CUGA",
-  "ChromaDB",
-  "Neo4j",
-  "SQLite FTS5",
-  "Parakeet ASR",
-  "Magpie TTS",
-  "Langfuse",
-  "Pydantic",
-  "Next.js",
-  "TypeScript",
-  "WebSocket",
-  "Git / GitHub",
+const SOFTWARE_SKILLS = [
+  { name: "Python", icon: "🐍" },
+  { name: "FastAPI", icon: "⚡" },
+  { name: "LangGraph", icon: "🕸️" },
+  { name: "LangChain", icon: "🔗" },
+  { name: "IBM CUGA", icon: "🛡️" },
+  { name: "ChromaDB", icon: "💎" },
+  { name: "Neo4j", icon: "🧠" },
+  { name: "SQLite FTS5", icon: "🗄️" },
+  { name: "Parakeet ASR", icon: "🎙️" },
+  { name: "Magpie TTS", icon: "🔊" },
+  { name: "Langfuse", icon: "🔭" },
+  { name: "Pydantic", icon: "📐" },
+  { name: "Next.js", icon: "▲" },
+  { name: "Git / GitHub", icon: "🐙" },
 ];
 
-const CAPABILITIES = [
+const SKILL_BULLETS = [
   "⚡ Design and ship end-to-end Hybrid RAG platforms combining ChromaDB, Neo4j, and SQLite FTS5 with reranking and strict no-answer fallbacks.",
   "⚡ Build governed multi-agent workflows using LangGraph ReAct subgraphs and IBM CUGA with typed tool contracts and Langfuse observability.",
   "⚡ Integrate real-time speech-to-speech Voice AI (Parakeet ASR & Magpie TTS) over FastAPI WebSockets for multilingual and in-car assistants.",
 ];
 
 export function Skills() {
+  const { isDark } = useTheme();
+
   return (
     <section
       id="skills"
-      className="mx-auto max-w-6xl px-6 py-20 lg:py-24"
+      className="mx-auto mt-16 w-[90%] px-2.5 py-5"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12">
-        {/* Left Animated Illustration */}
+      <div className="flex flex-col-reverse items-center gap-10 lg:flex-row">
+        {/* Left Lottie Animation */}
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55 }}
-          className="order-2 lg:order-1 lg:col-span-5"
+          transition={{ duration: 0.9 }}
+          className="flex-1"
         >
-          <svg
-            viewBox="0 0 380 320"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="mx-auto h-auto w-full max-w-sm"
-            aria-label="AI Architecture Nodes Illustration"
-          >
-            <circle cx="190" cy="160" r="130" fill="#55198b" fillOpacity="0.14" />
-            {/* Connecting lines */}
-            <path
-              d="M95 95 L190 160 L285 95 M95 225 L190 160 L285 225"
-              stroke="#36415c"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-            />
-            {/* Outer nodes */}
-            {[
-              { cx: 95, cy: 95, label: "RAG", color: "#3fe0cf" },
-              { cx: 285, cy: 95, label: "CUGA", color: "#6c63ff" },
-              { cx: 95, cy: 225, label: "VOICE", color: "#ffb057" },
-              { cx: 285, cy: 225, label: "API", color: "#74a7ff" },
-            ].map((node, idx) => (
-              <motion.g
-                key={node.label}
-                animate={{ y: [0, idx % 2 === 0 ? -6 : 6, 0] }}
-                transition={{
-                  duration: 3 + idx * 0.3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <rect
-                  x={node.cx - 38}
-                  y={node.cy - 24}
-                  width="76"
-                  height="48"
-                  rx="10"
-                  fill="#1e2433"
-                  stroke={node.color}
-                  strokeWidth="2"
-                />
-                <text
-                  x={node.cx}
-                  y={node.cy + 5}
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="12"
-                  fontWeight="700"
-                  fontFamily="monospace"
-                >
-                  {node.label}
-                </text>
-              </motion.g>
-            ))}
-
-            {/* Center hub */}
-            <motion.circle
-              cx="190"
-              cy="160"
-              r="38"
-              fill="#171c28"
-              stroke="#6c63ff"
-              strokeWidth="3"
-              animate={{ scale: [1, 1.06, 1] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <text
-              x="190"
-              y="165"
-              textAnchor="middle"
-              fill="#ffffff"
-              fontSize="13"
-              fontWeight="800"
-              fontFamily="monospace"
-            >
-              LLM
-            </text>
-          </svg>
+          <DisplayLottie animationData={codingPerson} />
         </motion.div>
 
-        {/* Right "What I do" Column */}
+        {/* Right "What I do" */}
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55 }}
-          className="order-1 lg:order-2 lg:col-span-7"
+          transition={{ duration: 0.9 }}
+          className="flex-1"
         >
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2
+            className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
+              isDark ? "text-white" : "text-black"
+            }`}
+          >
             What I do
           </h2>
-          <p className="mt-3 text-sm font-semibold uppercase tracking-wider text-[#b5bfd4]">
-            AI Engineer who loves taking Generative AI from idea to production
+          <p
+            className={`mt-2 text-base uppercase tracking-wide sm:text-lg ${
+              isDark ? "text-white/80" : "text-[#868e96]"
+            }`}
+          >
+            AI ENGINEER WHO TAKES GENERATIVE AI SOLUTIONS FROM IDEA TO PRODUCTION
           </p>
 
-          {/* Tech Stack Badges */}
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {TECH_BADGES.map((tech, idx) => (
-              <motion.span
-                key={tech}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.2, delay: idx * 0.02 }}
-                whileHover={{ y: -2 }}
-                className="rounded-md border border-white/10 bg-[#1e2433] px-3 py-1.5 font-mono text-xs font-medium text-[#b5bfd4] transition-colors hover:border-[#6c63ff] hover:text-white"
-              >
-                {tech}
-              </motion.span>
-            ))}
-          </div>
-
-          {/* Lightning Capabilities */}
-          <ul className="mt-7 space-y-3.5">
-            {CAPABILITIES.map((line) => (
+          {/* Software Skills Icon Grid */}
+          <ul className="mt-7 flex flex-wrap gap-5 pl-0">
+            {SOFTWARE_SKILLS.map((skill) => (
               <li
-                key={line}
-                className="text-base leading-relaxed text-[#b5bfd4]"
+                key={skill.name}
+                className="flex flex-col items-center text-center transition-colors hover:text-[#645beb]"
               >
-                {line}
+                <span className="text-3xl sm:text-4xl">{skill.icon}</span>
+                <p
+                  className={`mt-1.5 text-[11px] font-medium ${
+                    isDark ? "text-[#b5bfd4]" : "text-[#868e96]"
+                  }`}
+                >
+                  {skill.name}
+                </p>
               </li>
             ))}
           </ul>
+
+          {/* Skill Bullets */}
+          <div className="mt-6 space-y-3">
+            {SKILL_BULLETS.map((text) => (
+              <p
+                key={text}
+                className={`text-base leading-relaxed sm:text-lg ${
+                  isDark ? "text-white/85" : "text-[#868e96]"
+                }`}
+              >
+                {text}
+              </p>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

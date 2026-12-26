@@ -1,146 +1,165 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GitPullRequest, ExternalLink, FolderGit2 } from "lucide-react";
+import { BookMarked, GitPullRequest } from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
 import { PROJECTS, PROFILE } from "@/data/portfolio";
 
 export function Projects() {
+  const { isDark } = useTheme();
+
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
-      {/* Open Source Highlight (developerFolio style) */}
-      <div id="opensource" className="mb-20">
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Open Source Contributions
+    <section className="mx-auto mt-10 w-[90%] px-2.5 py-5">
+      {/* Open Source Projects (exact developerFolio repo-card style) */}
+      <div id="opensource" className="mb-16">
+        <h2
+          className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
+            isDark ? "text-white" : "text-black"
+          }`}
+        >
+          Open Source Projects
         </h2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
+        <motion.a
+          href={PROFILE.prLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.45 }}
-          whileHover={{ y: -3 }}
-          className="mt-8 rounded-xl border border-white/10 bg-[#1e2433] p-6 shadow-xl sm:p-7"
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.7 }}
+          className={`mt-8 block rounded-md p-6 transition-all ${
+            isDark
+              ? "bg-[#171c28] shadow-[0_10px_30px_-15px_rgba(255,255,255,0.2)] hover:bg-[#55198b]"
+              : "bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_30px_-10px_rgba(0,0,0,0.2)]"
+          }`}
         >
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#6c63ff]/20 text-[#8c43ff]">
-                <GitPullRequest className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">
-                  cuga-project/cuga-agent · PR #492 (Merged)
-                </h3>
-                <p className="text-xs text-[#b5bfd4]">
-                  IBM CUGA Agent SDK — Policy Observability &amp; Regression Tests
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={PROFILE.prLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#55198b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
+          <div className="flex items-center gap-2.5">
+            <BookMarked
+              className={`h-5 w-5 ${isDark ? "text-white" : "text-[#586069]"}`}
+            />
+            <span
+              className={`text-xl font-bold ${
+                isDark ? "text-white" : "text-[#24292e]"
+              }`}
             >
-              <span>View PR #492</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
+              cuga-project/cuga-agent · PR #492
+            </span>
           </div>
-
-          <p className="mt-4 text-sm leading-relaxed text-[#b5bfd4]">
+          <p
+            className={`mt-3 text-base ${
+              isDark ? "text-white/85" : "text-[#586069]"
+            }`}
+          >
             Implemented typed, ordered policy observability across LangGraph
-            subgraphs, tool approval/denial, streaming, output formatting, and
-            multi-agent delegation, alongside end-to-end{" "}
-            <code className="rounded bg-[#171c28] px-1.5 py-0.5 font-mono text-xs text-white">
-              CugaAgent.invoke()
-            </code>{" "}
-            regression tests.
+            subgraphs, tool approval/denial, streaming, output formatting,
+            multi-agent delegation, and end-to-end CugaAgent.invoke() regression
+            tests.
           </p>
-        </motion.div>
+          <div className="mt-4 flex flex-wrap items-center gap-5 text-xs">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-[#3572A5]" />
+              <span>Python</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <GitPullRequest className="h-3.5 w-3.5 text-emerald-400" />
+              <span>Merged PR #492</span>
+            </span>
+          </div>
+        </motion.a>
       </div>
 
-      {/* Big Projects Grid */}
+      {/* Big Projects (exact developerFolio project-card style) */}
       <div id="projects">
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h2
+          className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
+            isDark ? "text-white" : "text-black"
+          }`}
+        >
           Big Projects
         </h2>
-        <p className="mt-2 text-sm uppercase tracking-wider text-[#b5bfd4]">
-          Production RAG, Governed Agents, Voice AI &amp; Full-Stack Workspaces
+        <p
+          className={`mt-2 text-base uppercase tracking-wide ${
+            isDark ? "text-white/80" : "text-[#868e96]"
+          }`}
+        >
+          PRODUCTION AI SYSTEMS, RAG PLATFORMS &amp; FULL-STACK APPS I HAVE BUILT
         </p>
 
-        <div className="mt-8 grid gap-7 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {PROJECTS.map((project, idx) => (
-            <motion.article
+            <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#1e2433] p-6 shadow-xl transition-colors hover:border-[#6c63ff]/60"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.7, delay: idx * 0.08 }}
+              className={`flex flex-col justify-between rounded-[10px] border p-6 text-center transition-all ${
+                isDark
+                  ? "border-white/20 bg-[#171c28] shadow-[0_10px_30px_-15px_rgba(255,255,255,0.2)] hover:shadow-[0_20px_30px_-10px_rgba(255,255,255,0.25)]"
+                  : "border-[#d3d3d366] bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_30px_-10px_rgba(0,0,0,0.2)]"
+              }`}
             >
               <div>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <FolderGit2 className="h-5 w-5 text-[#6c63ff]" />
-                    <h3 className="text-xl font-bold text-white">
-                      {project.title}
-                    </h3>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-[#6c63ff]/20 px-2.5 py-1 font-mono text-[11px] font-medium text-[#b5bfd4]">
-                    {project.category}
-                  </span>
-                </div>
-
-                <p className="mt-1 text-sm font-medium text-[#8c43ff]">
+                <h3
+                  className={`text-[22px] font-bold ${
+                    isDark ? "text-white" : "text-[#262626]"
+                  }`}
+                >
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-[#6c63ff]">
                   {project.subtitle}
                 </p>
-
-                <p className="mt-3 text-sm leading-relaxed text-[#b5bfd4]">
+                <p
+                  className={`mt-3 text-sm leading-relaxed ${
+                    isDark ? "text-[#b5bfd4]" : "text-[#666666]"
+                  }`}
+                >
                   {project.description}
                 </p>
 
-                {/* Key Metrics */}
-                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
                   {project.metrics.map((m) => (
-                    <div
+                    <span
                       key={m.label}
-                      className="rounded-lg bg-[#171c28] px-3 py-2"
+                      className={`rounded px-2.5 py-1 text-xs font-medium ${
+                        isDark
+                          ? "bg-white/10 text-white"
+                          : "bg-[#f5f2f4] text-[#586069]"
+                      }`}
                     >
-                      <p className="font-mono text-sm font-bold text-white">
-                        {m.value}
-                      </p>
-                      <p className="text-[11px] text-[#b5bfd4]">{m.label}</p>
-                    </div>
+                      {m.value} {m.label}
+                    </span>
                   ))}
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded bg-[#171c28] px-2 py-1 font-mono text-[11px] text-[#b5bfd4]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md bg-[#55198b] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
+                    className="rounded bg-[#55198b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
                   >
-                    <span>Visit Website</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    Visit Website
                   </a>
                 )}
+                {project.techStack.slice(0, 4).map((tech) => (
+                  <span
+                    key={tech}
+                    className={`rounded px-2.5 py-1.5 text-xs ${
+                      isDark
+                        ? "bg-[#252c3f] text-[#b5bfd4]"
+                        : "bg-[#f4f4f4] text-[#586069]"
+                    }`}
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
-            </motion.article>
+            </motion.div>
           ))}
         </div>
       </div>

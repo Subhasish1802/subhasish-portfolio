@@ -1,52 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #171c28;
-  --surface: #1e2433;
-  --surface-hover: #252c3f;
-  --accent: #6c63ff;
-  --accent-dark: #55198b;
-  --text: #ffffff;
-  --muted: #b5bfd4;
+@font-face {
+  font-family: "Agustina Regular";
+  font-style: normal;
+  font-weight: normal;
+  src: url("/fonts/Agustina.woff") format("woff");
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-}
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
+html,
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
+  margin: 0;
+  font-family: var(--font-sans), "Montserrat", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+.dark-mode {
+  background-color: #171c28 !important;
+  color: #ffffff !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-::-webkit-scrollbar-track {
-  background: #121620;
+.logo-name {
+  font-family: "Agustina Regular", cursive;
+  font-weight: bold;
+  font-variant-ligatures: normal;
+  padding: 0 10px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #36415c;
-  border-radius: 9999px;
+/* developerFolio waving hand */
+.wave-emoji {
+  animation-duration: 1.8s;
+  animation-iteration-count: infinite;
+  animation-name: wave;
+  display: inline-block;
+  transform-origin: 70% 70%;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #6c63ff;
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(-10deg); }
+  20% { transform: rotate(12deg); }
+  30% { transform: rotate(-10deg); }
+  40% { transform: rotate(9deg); }
+  50% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
 }
 
-::selection {
-  background: #6c63ff;
-  color: #ffffff;
+/* developerFolio primary button */
+.main-button {
+  background-color: #55198b;
+  border: 1px solid #55198b;
+  color: white;
+  font-weight: 700;
+  width: max-content;
+  padding: 13px 22px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease 0s;
+}
+
+.main-button:hover {
+  background-color: #ffffff;
+  color: #55198b;
+  transform: translateY(-3px);
+}
+
+.dark-mode .main-button:hover {
+  background-color: #ffffff;
+  color: #55198b;
+}
+
+/* developerFolio progress bar */
+.meter {
+  height: 20px;
+  position: relative;
+  background: rgb(243, 239, 239);
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  background-color: #aaa5ff;
+  position: relative;
+  overflow: hidden;
 }
