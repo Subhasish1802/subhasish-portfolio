@@ -1,488 +1,257 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Play, Pause } from "lucide-react";
+import { motion } from "framer-motion";
+import { Mail, Phone } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
-interface Chapter {
-  step: number;
-  tag: string;
-  title: string;
-  copy: string;
-  metric: string;
-}
-
-const CHAPTERS: Chapter[] = [
-  {
-    step: 1,
-    tag: "01 · INGEST",
-    title: "Raw PDFs, voice streams, and live routes enter in parallel.",
-    copy: "3–100+ page scanned Election Commission PDFs, Parakeet ASR WebSocket audio, and MapmyIndia GeoJSON enter without blocking.",
-    metric: "35,830 files · Parakeet ASR · GeoJSON",
-  },
-  {
-    step: 2,
-    tag: "02 · EXTRACT",
-    title: "OCR, vision, and semantic chunking strip noise into structure.",
-    copy: "Digital text extraction pairs with OCR/vision on scanned pages—preserving page numbers and table relationships.",
-    metric: "26,477 deduplicated files · 28,745 sections",
-  },
-  {
-    step: 3,
-    tag: "03 · INDEX",
-    title: "Out come dense vectors, graph edges, and keyword rows.",
-    copy: "ChromaDB embeddings, Neo4j entity graphs, and SQLite FTS5 keyword indexes synchronize across versioned releases.",
-    metric: "331,899 searchable units · 23,207 versions",
-  },
-  {
-    step: 4,
-    tag: "04 · GOVERN",
-    title: "Policy-guided agents route each query to the right specialist.",
-    copy: "Deterministic fast paths keep simple queries instant while IBM CUGA enforces 12 policies and 5 typed tool contracts.",
-    metric: "12 policies · 5 contracts · PR #492 merged",
-  },
-  {
-    step: 5,
-    tag: "05 · DELIVER",
-    title: "Verified, source-cited answers arrive in under 5 seconds.",
-    copy: "Strict no-answer fallbacks prevent hallucination, Langfuse traces every tool call, and Magpie TTS speaks back in real time.",
-    metric: "< 5s P95 latency · Langfuse + OpenTelemetry",
-  },
-];
-
-const WAVEFORM_BARS = [
-  28, 64, 42, 85, 51, 94, 38, 72, 60, 88, 33, 79, 55, 91, 45, 68, 82, 37, 74,
-  58, 96, 48, 67, 84, 39, 76, 52, 89, 41, 63, 78, 44,
-];
-
-function AshParticleCanvas({ active }: { active: boolean }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced || !active) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      return;
-    }
-
-    let raf = 0;
-    const w = (canvas.width = canvas.offsetWidth);
-    const h = (canvas.height = canvas.offsetHeight);
-
-    const particles = Array.from({ length: 70 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 1.1,
-      vy: -Math.random() * 0.9 - 0.2,
-      size: Math.random() * 2 + 0.8,
-      alpha: Math.random() * 0.7 + 0.2,
-      color: Math.random() > 0.35 ? "#c6f24e" : "#ffb057",
-    }));
-
-    const tick = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < 0) {
-          p.y = h;
-          p.x = Math.random() * w;
-        }
-        if (p.x < 0) p.x = w;
-        if (p.x > w) p.x = 0;
-
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-      }
-      raf = requestAnimationFrame(tick);
-    };
-
-    tick();
-    return () => cancelAnimationFrame(raf);
-  }, [active]);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
-  );
-}
-
 export function Hero() {
-  const [step, setStep] = useState(1);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setInterval(() => {
-      setStep((prev) => (prev >= 5 ? 1 : prev + 1));
-    }, 3400);
-    return () => clearInterval(timer);
-  }, [playing]);
-
-  const current = CHAPTERS[step - 1];
-
   return (
     <section
-      id="about"
-      className="mx-auto max-w-6xl px-5 pt-24 pb-16 sm:px-8 lg:pt-28 lg:pb-24"
+      id="greeting"
+      className="mx-auto max-w-6xl px-6 pt-16 pb-20 lg:pt-24 lg:pb-24"
     >
-      {/* Top identity strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#26292e] pb-4 font-mono text-xs text-[#9da3ab]">
-        <div className="flex items-center gap-2.5">
-          <span className="text-[#ff3b30]">SUBHASISH PADHI</span>
-          <span className="text-[#363a41]">/</span>
-          <span>GENERATIVE AI · RAG · AGENTIC SYSTEMS · VOICE AI</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <a
-            href={PROFILE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 transition-colors hover:text-white"
-          >
-            <span>LinkedIn</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-          <a
-            href={PROFILE.prLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 transition-colors hover:text-white"
-          >
-            <span>IBM CUGA PR #492</span>
-            <ArrowUpRight className="h-3 w-3" />
-          </a>
-        </div>
-      </div>
+      <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Left Greeting Column */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="lg:col-span-7"
+        >
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.15]">
+            Hi all, I&apos;m Subhasish{" "}
+            <motion.span
+              aria-hidden="true"
+              className="inline-block origin-[70%_70%]"
+              animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
+              transition={{
+                duration: 1.8,
+                repeat: Infinity,
+                repeatDelay: 1.6,
+                ease: "easeInOut",
+              }}
+            >
+              👋
+            </motion.span>
+          </h1>
 
-      {/* Main 2-column Scrollytelling Stage */}
-      <div className="mt-10 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Editorial Headline + Interactive 5-Chapter Narrative */}
-        <div className="flex flex-col justify-between lg:col-span-6">
-          <div>
-            <h1 className="text-[clamp(36px,4.2vw,58px)] leading-[1.04] font-semibold tracking-[-0.028em] text-white">
-              AI systems built from{" "}
-              <span className="text-[#ff3b30]">idea to production</span>.
-            </h1>
-
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#9da3ab]">
-              {PROFILE.summary}
-            </p>
-          </div>
-
-          {/* Synchronized Chapter Readout */}
-          <div className="mt-8 border-t border-[#26292e] pt-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.step}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                <span className="font-mono text-xs text-[#ff3b30]">
-                  {current.tag}
-                </span>
-                <h2 className="mt-2 text-xl font-semibold tracking-[-0.015em] text-white sm:text-2xl">
-                  {current.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#9da3ab]">
-                  {current.copy}
-                </p>
-                <p className="mt-3 font-mono text-xs text-[#e8eaed]">
-                  {current.metric}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* 1 2 3 4 5 Step Controls + Play/Pause + CTA */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-1.5">
-                {CHAPTERS.map((c) => {
-                  const active = c.step === step;
-                  return (
-                    <button
-                      key={c.step}
-                      type="button"
-                      onClick={() => {
-                        setStep(c.step);
-                        setPlaying(false);
-                      }}
-                      className={`h-8 w-8 rounded-[2px] border font-mono text-xs tabular-nums transition-all duration-150 ${
-                        active
-                          ? "border-[#ff3b30] bg-[#ff3b30] font-semibold text-white"
-                          : "border-[#363a41] bg-[#121316] text-[#9da3ab] hover:border-[#e8eaed] hover:text-white"
-                      }`}
-                    >
-                      {c.step}
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setPlaying((p) => !p)}
-                  aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}
-                  className="ml-1 flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#363a41] bg-[#121316] text-[#9da3ab] transition-colors hover:text-white"
-                >
-                  {playing ? (
-                    <Pause className="h-3.5 w-3.5" />
-                  ) : (
-                    <Play className="h-3.5 w-3.5" />
-                  )}
-                </button>
-              </div>
-
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-[2px] bg-[#ff3b30] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-              >
-                <span>Follow the systems</span>
-                <ArrowDown className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Precision Instrumentation Stage (#0a0b0d) */}
-        <div className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[3px] border border-[#26292e] bg-[#0a0b0d] p-5 sm:p-6 lg:col-span-6">
-          <AshParticleCanvas active={step === 5} />
-
-          {/* Stage Header */}
-          <div className="relative z-10 flex items-center justify-between border-b border-[#26292e] pb-3 font-mono text-[11px] text-[#9da3ab]">
-            <span>PIPELINE_STAGE // 0{step} OF 05</span>
-            <span className="flex items-center gap-2">
-              <span
-                className="h-1.5 w-1.5 rounded-full"
-                style={{
-                  backgroundColor:
-                    step === 1
-                      ? "#ffb057"
-                      : step === 2
-                        ? "#74a7ff"
-                        : step === 3
-                          ? "#3fe0cf"
-                          : step === 4
-                            ? "#f2f3f5"
-                            : "#c6f24e",
-                }}
-              />
-              <span>
-                {step === 1
-                  ? "RAW_INPUT"
-                  : step === 2
-                    ? "OCR_SCAN"
-                    : step === 3
-                      ? "512D_VECTOR"
-                      : step === 4
-                        ? "SHARD_POLICY"
-                        : "VERIFIED_OUT"}
-              </span>
+          <p className="mt-6 text-lg leading-relaxed text-[#b5bfd4] sm:text-xl">
+            A passionate{" "}
+            <span className="font-semibold text-white">AI Engineer</span>{" "}
+            taking Generative AI solutions from idea to production — experienced
+            in{" "}
+            <span className="text-white">
+              Hybrid RAG, Agentic Workflows (LangGraph &amp; IBM CUGA), and
+              Multilingual Voice AI
             </span>
+            .
+          </p>
+
+          {/* Circular Social Buttons (developerFolio signature) */}
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="https://github.com/Subhasish1802"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#24292e] text-white transition-transform hover:-translate-y-1 hover:bg-[#333a42]"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </a>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0e76a8] text-white transition-transform hover:-translate-y-1 hover:brightness-110"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+            </a>
+
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#ea4335] text-white transition-transform hover:-translate-y-1 hover:brightness-110"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
+
+            <a
+              href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+              aria-label="Phone"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#55198b] text-white transition-transform hover:-translate-y-1 hover:bg-[#6c63ff]"
+            >
+              <Phone className="h-5 w-5" />
+            </a>
           </div>
 
-          {/* Stage Body: Morphs per step */}
-          <div className="relative z-10 my-auto py-6">
-            <AnimatePresence mode="wait">
-              {step === 1 && (
-                <motion.div
-                  key="vis-1"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28 }}
-                  className="grid gap-3 sm:grid-cols-2"
-                >
-                  <div className="rounded-[2px] border border-[#ffb057]/40 bg-[#121316] p-4">
-                    <span className="font-mono text-[10px] text-[#ffb057]">
-                      VOICE + STREAM
-                    </span>
-                    <p className="mt-2 text-sm font-semibold text-white">
-                      Parakeet ASR
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-[#9da3ab]">
-                      English · Telugu · In-Car
-                    </p>
-                  </div>
-                  <div className="rounded-[2px] border border-[#74a7ff]/40 bg-[#121316] p-4">
-                    <span className="font-mono text-[10px] text-[#74a7ff]">
-                      SCANNED CORPUS
-                    </span>
-                    <p className="mt-2 text-sm font-semibold text-white">
-                      3–100+ Page PDFs
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-[#9da3ab]">
-                      35,830 raw documents
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 2 && (
-                <motion.div
-                  key="vis-2"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28 }}
-                  className="relative overflow-hidden rounded-[2px] border border-[#74a7ff]/50 bg-[#101215] p-4"
-                >
-                  {/* Sweeping OCR Scanline */}
-                  <div className="animate-scan-sweep pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#74a7ff] shadow-[0_0_16px_2px_#74a7ff]" />
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#74a7ff]">
-                    <span>OCR / VISION EXTRACTION</span>
-                    <span>PAGE_REF + TABLES</span>
-                  </div>
-                  <div className="mt-4 space-y-2 font-mono text-xs">
-                    {[
-                      ["doc_id", "ECI-2026-DIR-041", "99%"],
-                      ["table_rows", "14 preserved", "98%"],
-                      ["lang_mode", "EN / TE grounded", "97%"],
-                      ["dedup_hash", "26,477 unique", "99%"],
-                    ].map(([k, v, conf]) => (
-                      <div
-                        key={k}
-                        className="flex items-center justify-between border border-[#26292e] bg-[#121316] px-3 py-1.5"
-                      >
-                        <span className="text-[#9da3ab]">{k}</span>
-                        <span className="text-white">{v}</span>
-                        <span className="text-[#74a7ff]">{conf}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 3 && (
-                <motion.div
-                  key="vis-3"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28 }}
-                  className="space-y-4"
-                >
-                  <div className="rounded-[2px] border border-[#3fe0cf]/45 bg-[#101215] p-4">
-                    <div className="flex items-center justify-between font-mono text-[11px] text-[#3fe0cf]">
-                      <span>CHROMA DENSE EMBEDDING</span>
-                      <span>331,899 UNITS</span>
-                    </div>
-                    <div className="mt-4 flex h-16 items-end gap-1">
-                      {WAVEFORM_BARS.map((height, i) => (
-                        <motion.span
-                          key={i}
-                          initial={{ height: "10%" }}
-                          animate={{ height: `${height}%` }}
-                          transition={{
-                            duration: 0.45,
-                            delay: i * 0.015,
-                            ease: [0.2, 0.8, 0.2, 1],
-                          }}
-                          className="flex-1 bg-[#3fe0cf]"
-                          style={{ opacity: 0.4 + (height / 100) * 0.6 }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 font-mono text-xs">
-                    <div className="border border-[#26292e] bg-[#121316] px-3 py-2 text-[#e8eaed]">
-                      Neo4j Graph · 100K–500K+
-                    </div>
-                    <div className="border border-[#26292e] bg-[#121316] px-3 py-2 text-[#74a7ff]">
-                      SQLite FTS5 · Reranked
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 4 && (
-                <motion.div
-                  key="vis-4"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28 }}
-                  className="space-y-3"
-                >
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#f2f3f5]">
-                    <span>IBM CUGA · LANGGRAPH SUBGRAPHS</span>
-                    <span>12 POLICIES</span>
-                  </div>
-                  <div className="grid grid-cols-8 gap-1.5">
-                    {Array.from({ length: 24 }, (_, idx) => {
-                      const lit = idx === 3 || idx === 11 || idx === 19;
-                      return (
-                        <div
-                          key={idx}
-                          className={`h-6 rounded-[2px] border transition-all ${
-                            lit
-                              ? "border-[#ff3b30] bg-[#ff3b30]/25 shadow-[0_0_12px_rgba(255,59,48,0.5)]"
-                              : "border-[#26292e] bg-[#121316]"
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-                  <p className="font-mono text-xs text-[#9da3ab]">
-                    Ordered policy observability · Tool approval/denial · ReAct
-                    fallback
-                  </p>
-                </motion.div>
-              )}
-
-              {step === 5 && (
-                <motion.div
-                  key="vis-5"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28 }}
-                  className="rounded-[2px] border border-[#c6f24e]/50 bg-[#101215] p-4"
-                >
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#c6f24e]">
-                    <span>GROUNDED RESPONSE</span>
-                    <span>LATENCY: &lt; 5.0s</span>
-                  </div>
-                  <p className="mt-3 text-sm font-medium text-white">
-                    Source-cited answer delivered with page &amp; official-link
-                    references, Langfuse trace attached, and Magpie TTS audio
-                    bridge ready.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-[#9da3ab]">
-                    <span className="border border-[#26292e] bg-[#121316] px-2 py-1">
-                      /cuga/health: OK
-                    </span>
-                    <span className="border border-[#26292e] bg-[#121316] px-2 py-1">
-                      10/10 behavioral checks
-                    </span>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          {/* Primary CTAs */}
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#contact"
+              className="rounded-md bg-[#55198b] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#6c63ff]"
+            >
+              Contact Me
+            </a>
+            <a
+              href="#projects"
+              className="rounded-md border border-[#6c63ff] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-[#6c63ff]/15"
+            >
+              See My Projects
+            </a>
           </div>
+        </motion.div>
 
-          {/* Stage Footer Progress Bar */}
-          <div className="relative z-10 border-t border-[#26292e] pt-3">
-            <div className="h-[2px] w-full bg-[#26292e]">
-              <motion.div
-                animate={{ width: `${(step / 5) * 100}%` }}
-                transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-                className="h-full bg-[#ff3b30]"
+        {/* Right Animated Illustration Column */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
+          className="lg:col-span-5"
+        >
+          <div className="relative mx-auto max-w-md">
+            <svg
+              viewBox="0 0 420 360"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-auto w-full drop-shadow-2xl"
+              aria-label="Animated AI Engineering Workspace Illustration"
+            >
+              {/* Soft background aura */}
+              <circle cx="210" cy="180" r="150" fill="#6c63ff" fillOpacity="0.12" />
+              <circle cx="265" cy="130" r="95" fill="#55198b" fillOpacity="0.16" />
+
+              {/* Main Monitor / IDE Card */}
+              <rect
+                x="45"
+                y="65"
+                width="330"
+                height="220"
+                rx="14"
+                fill="#1e2433"
+                stroke="#36415c"
+                strokeWidth="2"
               />
-            </div>
+              {/* Top window bar */}
+              <rect x="45" y="65" width="330" height="32" rx="14" fill="#252c3f" />
+              <circle cx="70" cy="81" r="5" fill="#ff5f56" />
+              <circle cx="88" cy="81" r="5" fill="#ffbd2e" />
+              <circle cx="106" cy="81" r="5" fill="#27c93f" />
+
+              {/* Animated code / agent lines */}
+              <motion.rect
+                x="70"
+                y="118"
+                height="10"
+                rx="5"
+                fill="#6c63ff"
+                animate={{ width: [90, 150, 90] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.rect
+                x="70"
+                y="142"
+                height="10"
+                rx="5"
+                fill="#3fe0cf"
+                animate={{ width: [180, 120, 180] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.rect
+                x="70"
+                y="166"
+                height="10"
+                rx="5"
+                fill="#b5bfd4"
+                fillOpacity="0.5"
+                animate={{ width: [130, 210, 130] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.rect
+                x="70"
+                y="190"
+                height="10"
+                rx="5"
+                fill="#ffb057"
+                animate={{ width: [160, 100, 160] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              />
+
+              {/* Floating Agent Node Card */}
+              <motion.g
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <rect
+                  x="235"
+                  y="195"
+                  width="150"
+                  height="95"
+                  rx="12"
+                  fill="#171c28"
+                  stroke="#6c63ff"
+                  strokeWidth="2"
+                />
+                <circle cx="262" cy="224" r="10" fill="#6c63ff" fillOpacity="0.25" />
+                <circle cx="262" cy="224" r="5" fill="#6c63ff" />
+                <rect x="282" y="218" width="80" height="8" rx="4" fill="#ffffff" />
+                <rect x="282" y="232" width="54" height="6" rx="3" fill="#b5bfd4" fillOpacity="0.6" />
+                <rect x="252" y="256" width="115" height="14" rx="4" fill="#252c3f" />
+                <motion.rect
+                  x="252"
+                  y="256"
+                  height="14"
+                  rx="4"
+                  fill="#3fe0cf"
+                  animate={{ width: [35, 115, 35] }}
+                  transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </motion.g>
+
+              {/* Floating Voice Wave Badge */}
+              <motion.g
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <rect
+                  x="24"
+                  y="220"
+                  width="124"
+                  height="52"
+                  rx="10"
+                  fill="#171c28"
+                  stroke="#3fe0cf"
+                  strokeWidth="1.5"
+                />
+                {[0, 1, 2, 3, 4, 5].map((bar) => (
+                  <motion.rect
+                    key={bar}
+                    x={44 + bar * 14}
+                    y={236}
+                    width="6"
+                    rx="3"
+                    fill="#3fe0cf"
+                    animate={{
+                      height: [10, 22, 10],
+                      y: [241, 235, 241],
+                    }}
+                    transition={{
+                      duration: 1.1,
+                      delay: bar * 0.14,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+                ))}
+              </motion.g>
+            </svg>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

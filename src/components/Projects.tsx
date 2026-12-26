@@ -1,192 +1,148 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, ArrowUpRight } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
-import { ParticleRail, type RailNode } from "./ParticleRail";
-
-const PROJECT_RAILS: Record<string, RailNode[]> = {
-  "eci-gpt": [
-    { label: "35.8K Docs", color: "#ffb057", icon: "file" },
-    { label: "OCR & Chunk", color: "#74a7ff", icon: "scan" },
-    { label: "Chroma + FTS5", color: "#3fe0cf", icon: "db" },
-    { label: "Cited < 5s", color: "#c6f24e", icon: "check" },
-  ],
-  "krishi-saathi": [
-    { label: "EN / TE Voice", color: "#ffb057", icon: "mic" },
-    { label: "CUGA Router", color: "#f2f3f5", icon: "branch" },
-    { label: "12 Policies", color: "#74a7ff", icon: "shield" },
-    { label: "Langfuse OK", color: "#c6f24e", icon: "check" },
-  ],
-  "ai-buddy": [
-    { label: "Parakeet ASR", color: "#ffb057", icon: "mic" },
-    { label: "ReAct Agent", color: "#f2f3f5", icon: "branch" },
-    { label: "GeoJSON + RAG", color: "#3fe0cf", icon: "nav" },
-    { label: "Magpie TTS", color: "#c6f24e", icon: "check" },
-  ],
-  "teamflow-ai": [
-    { label: "6-Role RBAC", color: "#ffb057", icon: "users" },
-    { label: "Demo Sandbox", color: "#74a7ff", icon: "layers" },
-    { label: "Neon DB", color: "#3fe0cf", icon: "db" },
-    { label: "Analytics", color: "#c6f24e", icon: "activity" },
-  ],
-};
+import { motion } from "framer-motion";
+import { GitPullRequest, ExternalLink, FolderGit2 } from "lucide-react";
+import { PROJECTS, PROFILE } from "@/data/portfolio";
 
 export function Projects() {
-  const [expandedId, setExpandedId] = useState<string>(PROJECTS[0].id);
-
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-6xl border-t border-[#26292e] px-5 py-20 sm:px-8 lg:py-24"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-[#ff3b30]">
-            Selected Journeys
+    <section className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
+      {/* Open Source Highlight (developerFolio style) */}
+      <div id="opensource" className="mb-20">
+        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Open Source Contributions
+        </h2>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.45 }}
+          whileHover={{ y: -3 }}
+          className="mt-8 rounded-xl border border-white/10 bg-[#1e2433] p-6 shadow-xl sm:p-7"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#6c63ff]/20 text-[#8c43ff]">
+                <GitPullRequest className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">
+                  cuga-project/cuga-agent · PR #492 (Merged)
+                </h3>
+                <p className="text-xs text-[#b5bfd4]">
+                  IBM CUGA Agent SDK — Policy Observability &amp; Regression Tests
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={PROFILE.prLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#55198b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
+            >
+              <span>View PR #492</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-[#b5bfd4]">
+            Implemented typed, ordered policy observability across LangGraph
+            subgraphs, tool approval/denial, streaming, output formatting, and
+            multi-agent delegation, alongside end-to-end{" "}
+            <code className="rounded bg-[#171c28] px-1.5 py-0.5 font-mono text-xs text-white">
+              CugaAgent.invoke()
+            </code>{" "}
+            regression tests.
           </p>
-          <h2 className="mt-2.5 text-[27px] font-semibold tracking-[-0.018em] text-white">
-            Production Systems
-          </h2>
-        </div>
-        <p className="max-w-md text-sm leading-relaxed text-[#9da3ab]">
-          Live data-flow rails across each system. Click any row to inspect
-          metrics, architecture stages, and deployment links.
-        </p>
+        </motion.div>
       </div>
 
-      <div className="space-y-4">
-        {PROJECTS.map((project, idx) => {
-          const isOpen = expandedId === project.id;
-          const num = String(idx + 1).padStart(2, "0");
-          const railNodes = PROJECT_RAILS[project.id] ?? PROJECT_RAILS["eci-gpt"];
+      {/* Big Projects Grid */}
+      <div id="projects">
+        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Big Projects
+        </h2>
+        <p className="mt-2 text-sm uppercase tracking-wider text-[#b5bfd4]">
+          Production RAG, Governed Agents, Voice AI &amp; Full-Stack Workspaces
+        </p>
 
-          return (
-            <div
+        <div className="mt-8 grid gap-7 md:grid-cols-2">
+          {PROJECTS.map((project, idx) => (
+            <motion.article
               key={project.id}
-              className={`rounded-[3px] border transition-colors duration-150 ${
-                isOpen
-                  ? "border-[#363a41] bg-[#121316]"
-                  : "border-[#26292e] bg-[#0a0b0d] hover:border-[#363a41]"
-              }`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              whileHover={{ y: -4 }}
+              className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#1e2433] p-6 shadow-xl transition-colors hover:border-[#6c63ff]/60"
             >
-              <button
-                type="button"
-                onClick={() => setExpandedId(isOpen ? "" : project.id)}
-                aria-expanded={isOpen}
-                className="grid w-full items-center gap-6 p-5 text-left lg:grid-cols-12 lg:p-6"
-              >
-                <div className="lg:col-span-5">
-                  <div className="flex items-center gap-2.5 font-mono text-xs">
-                    <span className="text-[#ff3b30] tabular-nums">{num}</span>
-                    <span className="text-[#363a41]">/</span>
-                    <span className="text-[#9da3ab]">{project.category}</span>
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <FolderGit2 className="h-5 w-5 text-[#6c63ff]" />
+                    <h3 className="text-xl font-bold text-white">
+                      {project.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-[#9da3ab]">
-                    {project.subtitle}
-                  </p>
-                </div>
-
-                {/* Live Canvas Particle Rail */}
-                <div className="lg:col-span-6">
-                  <ParticleRail nodes={railNodes} speed={0.0038 + idx * 0.0004} />
-                </div>
-
-                <div className="flex justify-end lg:col-span-1">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#363a41] bg-[#17191c] text-[#e8eaed]">
-                    {isOpen ? (
-                      <Minus className="h-3.5 w-3.5" />
-                    ) : (
-                      <Plus className="h-3.5 w-3.5" />
-                    )}
+                  <span className="shrink-0 rounded-full bg-[#6c63ff]/20 px-2.5 py-1 font-mono text-[11px] font-medium text-[#b5bfd4]">
+                    {project.category}
                   </span>
                 </div>
-              </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid gap-8 border-t border-[#26292e] bg-[#0f1012] p-5 sm:p-6 lg:grid-cols-12">
-                      {/* Left: Summary + Metrics */}
-                      <div className="space-y-5 lg:col-span-5">
-                        <p className="text-sm leading-relaxed text-[#9da3ab]">
-                          {project.description}
-                        </p>
+                <p className="mt-1 text-sm font-medium text-[#8c43ff]">
+                  {project.subtitle}
+                </p>
 
-                        <div className="grid grid-cols-2 gap-px border border-[#26292e] bg-[#26292e]">
-                          {project.metrics.map((m) => (
-                            <div key={m.label} className="bg-[#0a0b0d] p-3.5">
-                              <p className="font-mono text-base font-semibold text-white tabular-nums">
-                                {m.value}
-                              </p>
-                              <p className="mt-0.5 text-[11px] text-[#9da3ab]">
-                                {m.label}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                <p className="mt-3 text-sm leading-relaxed text-[#b5bfd4]">
+                  {project.description}
+                </p>
 
-                      {/* Right: Engineering Breakdown + Tech + Live Link */}
-                      <div className="flex flex-col justify-between lg:col-span-7">
-                        <div>
-                          <p className="font-mono text-[11px] uppercase tracking-widest text-[#9da3ab]">
-                            Engineering Breakdown
-                          </p>
-                          <ul className="mt-3 space-y-2.5">
-                            {project.highlights.map((item) => (
-                              <li
-                                key={item}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#e8eaed]"
-                              >
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#ff3b30]" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#26292e] pt-4">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.techStack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[2px] border border-[#26292e] bg-[#121316] px-2.5 py-1 font-mono text-[11px] text-[#9da3ab]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-[2px] bg-[#ff3b30] px-3 py-1.5 font-mono text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                            >
-                              <span>Open Live App</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                {/* Key Metrics */}
+                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                  {project.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="rounded-lg bg-[#171c28] px-3 py-2"
+                    >
+                      <p className="font-mono text-sm font-bold text-white">
+                        {m.value}
+                      </p>
+                      <p className="text-[11px] text-[#b5bfd4]">{m.label}</p>
                     </div>
-                  </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded bg-[#171c28] px-2 py-1 font-mono text-[11px] text-[#b5bfd4]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-md bg-[#55198b] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
+                  >
+                    <span>Visit Website</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
+import { Montserrat, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const montserrat = Montserrat({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const geistMono = Geist_Mono({
@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Subhasish Padhi — AI Engineer",
+  title: "Subhasish Padhi | AI Engineer Portfolio",
   description:
-    "AI Engineer building production RAG platforms, governed multi-agent systems (LangGraph, IBM CUGA), and real-time Voice AI.",
+    "AI Engineer taking Generative AI solutions from idea to production — Hybrid RAG, LangGraph & IBM CUGA Agentic Systems, and Real-Time Voice AI.",
   openGraph: {
-    title: "Subhasish Padhi — AI Engineer",
+    title: "Subhasish Padhi | AI Engineer Portfolio",
     description:
-      "Production RAG, governed multi-agent orchestration, and real-time multilingual Voice AI.",
+      "Generative AI, Hybrid RAG, Governed Multi-Agent Systems, and Real-Time Voice AI.",
     type: "website",
   },
 };
@@ -29,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${montserrat.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0f1012] text-[#e8eaed]">
+      <body className="min-h-full flex flex-col bg-[#171c28] text-white">
         {children}
       </body>
     </html>

@@ -1,29 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --deep: #0a0b0d;
-  --stage: #0f1012;
-  --paper: #121316;
-  --sheet: #17191c;
-  --raise: #1a1c20;
-  --line: #26292e;
-  --edge: #363a41;
-  --ink: #e8eaed;
-  --mist: #9da3ab;
-  --coral: #ff3b30;
-
-  /* Semantic data-type glows */
-  --photo: #ffb057;
-  --vector: #3fe0cf;
-  --doc: #74a7ff;
-  --id: #f2f3f5;
-  --answer: #c6f24e;
+  --bg: #171c28;
+  --surface: #1e2433;
+  --surface-hover: #252c3f;
+  --accent: #6c63ff;
+  --accent-dark: #55198b;
+  --text: #ffffff;
+  --muted: #b5bfd4;
 }
 
 @theme inline {
-  --color-background: var(--stage);
-  --color-foreground: var(--ink);
-  --font-sans: var(--font-archivo);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
 
@@ -33,72 +23,30 @@ html {
 }
 
 body {
-  background: var(--stage);
-  color: var(--ink);
-  font-family: var(--font-archivo), system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* Precision node illumination used by Canvas particle rails */
-.rail-node {
-  background: #101215;
-  border: 1px solid #363a41;
-  border-radius: 3px;
-  transition:
-    border-color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.rail-node.lit {
-  border-color: var(--node-color, #ff3b30);
-  box-shadow:
-    0 0 22px -3px var(--node-color, #ff3b30),
-    inset 0 0 14px -6px var(--node-color, #ff3b30);
-  color: #ffffff;
-}
-
-@keyframes scan-sweep {
-  0% {
-    transform: translateY(0%);
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(180px);
-    opacity: 0.2;
-  }
-}
-
-.animate-scan-sweep {
-  animation: scan-sweep 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite alternate;
-}
-
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--deep);
+  background: #121620;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--edge);
+  background: #36415c;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--coral);
+  background: #6c63ff;
 }
 
 ::selection {
-  background: var(--coral);
+  background: #6c63ff;
   color: #ffffff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-scan-sweep {
-    animation: none;
-  }
 }

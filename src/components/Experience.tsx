@@ -1,94 +1,120 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { GraduationCap, ExternalLink } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 
 export function Experience() {
+  const workItems = EXPERIENCES.filter((e) => e.type !== "education");
+  const education = EXPERIENCES.find((e) => e.type === "education");
+
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl border-t border-[#26292e] px-5 py-20 sm:px-8 lg:py-24"
+      className="mx-auto max-w-6xl px-6 py-20 lg:py-24"
     >
-      <div className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#ff3b30]">
-            Experience &amp; Open Source
-          </p>
-          <h2 className="mt-2.5 text-[27px] font-semibold tracking-[-0.018em] text-white">
-            Track Record
+      {/* Education Block (developerFolio style) */}
+      {education && (
+        <div className="mb-20">
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Education
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#9da3ab]">
-            Owning production AI backends end to end and contributing
-            observability and testing upstream.
-          </p>
-        </div>
 
-        <div className="divide-y divide-[#26292e] border-y border-[#26292e] lg:col-span-8">
-          {EXPERIENCES.map((item, idx) => (
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.45 }}
+            className="mt-8 flex flex-col gap-5 border-b border-white/15 pb-8 sm:flex-row sm:items-center"
+          >
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#55198b]/30 text-[#8c43ff] ring-2 ring-[#6c63ff]/40">
+              <GraduationCap className="h-8 w-8" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-white">
+                {education.organization}
+              </h3>
+              <p className="mt-1 text-base font-medium text-[#e2e8f0]">
+                {education.role}
+              </p>
+              <p className="mt-1 font-mono text-sm text-[#b5bfd4]">
+                {education.period} · {education.location}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Work Experiences Cards */}
+      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Experiences
+      </h2>
+
+      <div className="mt-8 grid gap-7 md:grid-cols-2">
+        {workItems.map((item, idx) => {
+          const bannerGradient =
+            idx === 0
+              ? "from-[#55198b] to-[#6c63ff]"
+              : "from-[#1e3a8a] to-[#3b82f6]";
+
+          return (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="py-7"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              whileHover={{ y: -4 }}
+              className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1e2433] shadow-xl transition-shadow hover:shadow-2xl"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 className="text-lg font-semibold text-white">
-                    {item.role}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#9da3ab]">
-                    <span className="text-[#e8eaed]">{item.organization}</span>
-                    <span className="mx-2 text-[#363a41]">·</span>
-                    <span>{item.location}</span>
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-[#9da3ab] tabular-nums">
-                  {item.period}
-                </span>
+              {/* Company Banner Header */}
+              <div
+                className={`bg-gradient-to-r ${bannerGradient} px-6 py-6 text-center`}
+              >
+                <h3 className="text-xl font-bold text-white">
+                  {item.organization}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-white/85">
+                  {item.location}
+                </p>
               </div>
 
-              <ul className="mt-4 space-y-2">
-                {item.highlights.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#9da3ab]"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#ff3b30]" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div className="text-center">
+                    <h4 className="text-lg font-bold text-white">{item.role}</h4>
+                    <p className="mt-1 font-mono text-xs text-[#b5bfd4]">
+                      {item.period}
+                    </p>
+                  </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9da3ab]">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-[2px] border border-[#26292e] bg-[#121316] px-2 py-0.5"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-[#b5bfd4]">
+                    {item.highlights.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6c63ff]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {item.link && (
-                  <a
-                    href={item.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#ff3b30] transition-opacity hover:opacity-80"
-                  >
-                    <span>{item.link.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  <div className="mt-6 border-t border-white/10 pt-4 text-center">
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-[#55198b] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#6c63ff]"
+                    >
+                      <span>{item.link.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 )}
               </div>
             </motion.article>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );
