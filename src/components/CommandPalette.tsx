@@ -86,6 +86,24 @@ export function CommandPalette({
       action: () => jumpTo("projects"),
     },
     {
+      id: "certifications",
+      label: "Go to Certifications (NVIDIA)",
+      hint: "Section",
+      action: () => jumpTo("certifications"),
+    },
+    {
+      id: "nvidia-cert",
+      label: "Open NVIDIA Agentic AI Certificate",
+      hint: "External ↗",
+      action: () => {
+        window.open(
+          "https://drive.google.com/file/d/1fOiRObLzmApP9z7P3v1hWCMGtijFee8I/view?usp=sharing",
+          "_blank"
+        );
+        setOpen(false);
+      },
+    },
+    {
       id: "teamflow",
       label: "Launch TeamFlow Live App",
       hint: "External ↗",

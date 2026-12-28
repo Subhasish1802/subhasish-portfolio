@@ -3,6 +3,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { ArchitectureSandbox } from "@/components/ArchitectureSandbox";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
+import { Certifications } from "@/components/Certifications";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
 import { PROFILE } from "@/data/portfolio";
@@ -79,6 +80,7 @@ export default function Home() {
 
             <Experience />
             <Projects />
+            <Certifications />
             <Skills />
             <Contact />
           </main>

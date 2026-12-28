@@ -225,6 +225,34 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  type: string;
+  issuer: string;
+  issueDate: string;
+  credentialId: string;
+  driveUrl: string;
+  verifyUrl: string;
+  tags: string[];
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "nvidia-agentic-ai",
+    title: "Building Agentic AI Applications with Large Language Models",
+    type: "Certificate of Competency",
+    issuer: "NVIDIA",
+    issueDate: "Dec 8, 2026",
+    credentialId: "Dnd4d4A3QbGU0EpxYwlxYg",
+    driveUrl:
+      "https://drive.google.com/file/d/1fOiRObLzmApP9z7P3v1hWCMGtijFee8I/view?usp=sharing",
+    verifyUrl:
+      "https://learn.nvidia.com/certificates?id=Dnd4d4A3QbGU0EpxYwlxYg",
+    tags: ["NVIDIA DLI", "Agentic AI", "LLMs", "Tool Use"],
+  },
+];
+
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "ai-agents",
