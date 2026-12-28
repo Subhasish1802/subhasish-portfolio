@@ -1,109 +1,46 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useTheme } from "@/contexts/ThemeContext";
-import { DisplayLottie } from "./DisplayLottie";
-import codingPerson from "@/assets/lottie/codingPerson.json";
-
-const SOFTWARE_SKILLS = [
-  { name: "Python", icon: "🐍" },
-  { name: "FastAPI", icon: "⚡" },
-  { name: "LangGraph", icon: "🕸️" },
-  { name: "LangChain", icon: "🔗" },
-  { name: "IBM CUGA", icon: "🛡️" },
-  { name: "ChromaDB", icon: "💎" },
-  { name: "Neo4j", icon: "🧠" },
-  { name: "SQLite FTS5", icon: "🗄️" },
-  { name: "Parakeet ASR", icon: "🎙️" },
-  { name: "Magpie TTS", icon: "🔊" },
-  { name: "Langfuse", icon: "🔭" },
-  { name: "Pydantic", icon: "📐" },
-  { name: "Next.js", icon: "▲" },
-  { name: "Git / GitHub", icon: "🐙" },
-];
-
-const SKILL_BULLETS = [
-  "⚡ Design and ship end-to-end Hybrid RAG platforms combining ChromaDB, Neo4j, and SQLite FTS5 with reranking and strict no-answer fallbacks.",
-  "⚡ Build governed multi-agent workflows using LangGraph ReAct subgraphs and IBM CUGA with typed tool contracts and Langfuse observability.",
-  "⚡ Integrate real-time speech-to-speech Voice AI (Parakeet ASR & Magpie TTS) over FastAPI WebSockets for multilingual and in-car assistants.",
-];
+import { SKILL_CATEGORIES } from "@/data/portfolio";
 
 export function Skills() {
-  const { isDark } = useTheme();
-
   return (
     <section
       id="skills"
-      className="mx-auto mt-16 w-[90%] px-2.5 py-5"
+      aria-label="Technical stack"
+      className="mb-16 scroll-mt-16 md:mb-24 lg:scroll-mt-24"
     >
-      <div className="flex flex-col-reverse items-center gap-10 lg:flex-row">
-        {/* Left Lottie Animation */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9 }}
-          className="flex-1"
-        >
-          <DisplayLottie animationData={codingPerson} />
-        </motion.div>
+      <div className="sticky top-0 z-20 -mx-6 mb-4 bg-[#0f172a]/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+          Stack
+        </h2>
+      </div>
 
-        {/* Right "What I do" */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9 }}
-          className="flex-1"
-        >
-          <h2
-            className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
-              isDark ? "text-white" : "text-black"
-            }`}
+      <div className="space-y-6">
+        {SKILL_CATEGORIES.map((category) => (
+          <div
+            key={category.id}
+            className="rounded-lg border border-slate-800/80 bg-slate-900/40 p-5"
           >
-            What I do
-          </h2>
-          <p
-            className={`mt-2 text-base uppercase tracking-wide sm:text-lg ${
-              isDark ? "text-white/80" : "text-[#868e96]"
-            }`}
-          >
-            AI ENGINEER WHO TAKES GENERATIVE AI SOLUTIONS FROM IDEA TO PRODUCTION
-          </p>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-sm font-semibold text-slate-200">
+                {category.label}
+              </h3>
+              <span className="text-xs text-slate-500">
+                {category.description}
+              </span>
+            </div>
 
-          {/* Software Skills Icon Grid */}
-          <ul className="mt-7 flex flex-wrap gap-5 pl-0">
-            {SOFTWARE_SKILLS.map((skill) => (
-              <li
-                key={skill.name}
-                className="flex flex-col items-center text-center transition-colors hover:text-[#645beb]"
-              >
-                <span className="text-3xl sm:text-4xl">{skill.icon}</span>
-                <p
-                  className={`mt-1.5 text-[11px] font-medium ${
-                    isDark ? "text-[#b5bfd4]" : "text-[#868e96]"
-                  }`}
-                >
-                  {skill.name}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          {/* Skill Bullets */}
-          <div className="mt-6 space-y-3">
-            {SKILL_BULLETS.map((text) => (
-              <p
-                key={text}
-                className={`text-base leading-relaxed sm:text-lg ${
-                  isDark ? "text-white/85" : "text-[#868e96]"
-                }`}
-              >
-                {text}
-              </p>
-            ))}
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {category.skills.map((skill) => (
+                <li key={skill}>
+                  <span className="inline-flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium text-teal-300">
+                    {skill}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
+        ))}
       </div>
     </section>
   );

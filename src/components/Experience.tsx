@@ -1,159 +1,84 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
+import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 
 export function Experience() {
-  const { isDark } = useTheme();
-  const workItems = EXPERIENCES.filter((e) => e.type !== "education");
-  const education = EXPERIENCES.find((e) => e.type === "education");
-
   return (
-    <section id="experience" className="mx-auto mt-10 w-[90%] px-2.5 py-5">
-      {/* Education (exact developerFolio style) */}
-      {education && (
-        <div className="mb-16">
-          <h2
-            className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          >
-            Education
-          </h2>
+    <section
+      id="experience"
+      aria-label="Work experience"
+      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-32 lg:scroll-mt-24"
+    >
+      <div className="sticky top-0 z-20 -mx-6 mb-4 bg-[#0f172a]/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+          Experience
+        </h2>
+      </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.8 }}
-            className="mt-8 flex flex-col items-start gap-6 border-b-2 border-[#d3d3d366] pb-6 sm:flex-row sm:items-center"
-          >
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#55198b] text-white shadow-lg">
-              <GraduationCap className="h-10 w-10" />
-            </div>
-            <div>
-              <h3
-                className={`text-2xl font-bold ${
-                  isDark ? "text-white" : "text-black"
-                }`}
-              >
-                {education.organization}
-              </h3>
-              <p
-                className={`mt-1 text-lg font-semibold ${
-                  isDark ? "text-white/90" : "text-black"
-                }`}
-              >
-                {education.role}
-              </p>
-              <p
-                className={`mt-1 text-base ${
-                  isDark ? "text-white/75" : "text-[#868e96]"
-                }`}
-              >
-                {education.period} · {education.location}
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      )}
+      <ol className="group/list space-y-12">
+        {EXPERIENCES.map((item) => (
+          <li key={item.id}>
+            <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+              {/* Hover card backdrop (Brittany Chiang signature) */}
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
 
-      {/* Work Experiences (exact developerFolio card with blurred banner + round badge) */}
-      <h2
-        className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
-          isDark ? "text-white" : "text-black"
-        }`}
-      >
-        Experiences
-      </h2>
+              <header className="z-10 mt-1 mb-2 font-mono text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2">
+                {item.period}
+              </header>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {workItems.map((card, idx) => {
-          const bannerColor = idx === 0 ? "#55198b" : "#0e76a8";
-          const monogram = idx === 0 ? "NG" : "IBM";
-
-          return (
-            <motion.div
-              key={card.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.7, delay: idx * 0.1 }}
-              className={`relative overflow-hidden rounded-[10px] border transition-shadow hover:shadow-2xl ${
-                isDark
-                  ? "border-white/20 bg-[#171c28] shadow-[0_10px_30px_-15px_rgba(255,255,255,0.2)]"
-                  : "border-[#d3d3d366] bg-white shadow-[0_10px_30px_-15px_rgba(0,0,0,0.2)]"
-              }`}
-            >
-              {/* Banner */}
-              <div
-                className="relative flex h-[11rem] items-center justify-center"
-                style={{ backgroundColor: bannerColor }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/20" />
-                <h3 className="relative z-10 px-4 text-center text-2xl font-bold text-white">
-                  {card.organization}
+              <div className="z-10 sm:col-span-6">
+                <h3 className="leading-snug font-medium text-slate-200">
+                  {item.link ? (
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/link inline-flex items-baseline text-base leading-tight font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300"
+                    >
+                      <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+                      <span>
+                        {item.role} ·{" "}
+                        <span className="inline-block">
+                          {item.organization}
+                          <ArrowUpRight className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 motion-reduce:transition-none" />
+                        </span>
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="text-base leading-tight font-medium text-slate-200">
+                      {item.role} · {item.organization}
+                    </span>
+                  )}
                 </h3>
 
-                {/* Overlapping circular logo */}
-                <div className="absolute -bottom-11 left-1/2 flex h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full bg-white text-xl font-extrabold text-[#55198b] shadow-[0_0.5rem_1rem_rgba(0,0,0,0.3)]">
-                  {monogram}
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="px-6 pt-16 pb-6">
-                <h4
-                  className={`text-center text-xl font-bold ${
-                    isDark ? "text-white" : "text-[#262626]"
-                  }`}
-                >
-                  {card.role}
-                </h4>
-                <p
-                  className={`mt-1 text-center text-base font-semibold ${
-                    isDark ? "text-white/80" : "text-[#262626]"
-                  }`}
-                >
-                  {card.period}
-                </p>
-                <p
-                  className={`mt-3 text-center text-sm ${
-                    isDark ? "text-[#b5bfd4]" : "text-[#868e96]"
-                  }`}
-                >
-                  {card.summary}
+                <p className="mt-1 font-mono text-xs text-slate-500">
+                  {item.location}
                 </p>
 
-                <ul
-                  className={`mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed ${
-                    isDark ? "text-white/85" : "text-[#868e96]"
-                  }`}
-                >
-                  {card.highlights.map((item) => (
-                    <li key={item}>{item}</li>
+                <ul className="mt-3 space-y-2 text-sm leading-normal text-slate-400">
+                  {item.highlights.map((h) => (
+                    <li key={h}>{h}</li>
                   ))}
                 </ul>
 
-                {card.link && (
-                  <div className="mt-6 text-center">
-                    <a
-                      href={card.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="main-button"
-                    >
-                      {card.link.label}
-                    </a>
-                  </div>
-                )}
+                <ul
+                  aria-label="Technologies used"
+                  className="mt-4 flex flex-wrap gap-1.5"
+                >
+                  {item.tags.map((tag) => (
+                    <li key={tag}>
+                      <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs leading-5 font-medium text-teal-300">
+                        {tag}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

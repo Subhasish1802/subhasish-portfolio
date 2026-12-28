@@ -1,100 +1,59 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Agustina Regular";
-  font-style: normal;
-  font-weight: normal;
-  src: url("/fonts/Agustina.woff") format("woff");
-  font-display: swap;
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-html,
-body {
+html {
   scroll-behavior: smooth;
-  margin: 0;
-  font-family: var(--font-sans), "Montserrat", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
 
-.dark-mode {
-  background-color: #171c28 !important;
-  color: #ffffff !important;
-  transition: background-color 0.2s ease, color 0.2s ease;
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-color: #0f172a;
+  color: #94a3b8;
+  overflow-x: hidden;
 }
 
-.logo-name {
-  font-family: "Agustina Regular", cursive;
-  font-weight: bold;
-  font-variant-ligatures: normal;
-  padding: 0 10px;
+/* Blur-to-crisp entrance inspired by top design-engineer portfolios */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
 }
 
-/* developerFolio waving hand */
-.wave-emoji {
-  animation-duration: 1.8s;
-  animation-iteration-count: infinite;
-  animation-name: wave;
-  display: inline-block;
-  transform-origin: 70% 70%;
+.animate-blur-in {
+  animation: blur-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes wave {
-  0% { transform: rotate(0deg); }
-  10% { transform: rotate(-10deg); }
-  20% { transform: rotate(12deg); }
-  30% { transform: rotate(-10deg); }
-  40% { transform: rotate(9deg); }
-  50% { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
+::-webkit-scrollbar {
+  width: 7px;
 }
 
-/* developerFolio primary button */
-.main-button {
-  background-color: #55198b;
-  border: 1px solid #55198b;
-  color: white;
-  font-weight: 700;
-  width: max-content;
-  padding: 13px 22px;
-  text-transform: uppercase;
-  border-radius: 6px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease 0s;
+::-webkit-scrollbar-track {
+  background: #0f172a;
 }
 
-.main-button:hover {
-  background-color: #ffffff;
-  color: #55198b;
-  transform: translateY(-3px);
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
 }
 
-.dark-mode .main-button:hover {
-  background-color: #ffffff;
-  color: #55198b;
+::-webkit-scrollbar-thumb:hover {
+  background: #5eead4;
 }
 
-/* developerFolio progress bar */
-.meter {
-  height: 20px;
-  position: relative;
-  background: rgb(243, 239, 239);
-  border-radius: 25px;
-  overflow: hidden;
-}
-
-.meter > span {
-  display: block;
-  height: 100%;
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  border-top-left-radius: 20px;
-  border-bottom-left-radius: 20px;
-  background-color: #aaa5ff;
-  position: relative;
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-in {
+    animation: none;
+  }
 }

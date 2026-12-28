@@ -1,106 +1,58 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUp, MapPin } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
-import { DisplayLottie } from "./DisplayLottie";
-import emailAnimation from "@/assets/lottie/email.json";
+import { useState } from "react";
+import { Copy, Check } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 export function Contact() {
-  const { isDark } = useTheme();
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard blocked
+    }
+  };
 
   return (
-    <footer id="contact" className="mx-auto mt-16 w-[90%] px-2.5 pb-10">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.8 }}
-        className="flex flex-col items-center gap-10 lg:flex-row"
-      >
-        <div className="flex-1">
-          <h2
-            className={`text-[36px] font-normal sm:text-[46px] xl:text-[56px] ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          >
-            Reach Out to me!
-          </h2>
-          <p
-            className={`mt-2 text-base uppercase tracking-wide ${
-              isDark ? "text-white/80" : "text-[#868e96]"
-            }`}
-          >
-            Discuss a project or just want to say hi? My Inbox is open for all.
-          </p>
+    <footer className="max-w-md pb-16 text-sm text-slate-500 sm:pb-0">
+      <div className="flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="font-medium text-slate-300 transition-colors hover:text-teal-300"
+        >
+          {PROFILE.email}
+        </a>
+        <button
+          type="button"
+          onClick={copyEmail}
+          className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800/70 px-2 py-0.5 font-mono text-[11px] text-slate-300 transition-all hover:border-teal-300/50 hover:text-teal-300 active:scale-[0.97]"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3 w-3 text-teal-300" />
+              <span>Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3 w-3" />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
 
-          <p
-            className={`mt-5 text-lg font-medium ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          >
-            &ldquo;AI Engineer @ NxtGen Cloud Technologies | Generative AI, RAG
-            &amp; Voice AI&rdquo;
-          </p>
-
-          <div
-            className={`mt-4 flex flex-wrap items-center gap-4 text-base ${
-              isDark ? "text-[#b5bfd4]" : "text-[#868e96]"
-            }`}
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#55198b]" />
-              {PROFILE.location}
-            </span>
-            <span>· Open for opportunities: Yes</span>
-          </div>
-
-          <div className="mt-5 space-y-2 text-xl sm:text-2xl">
-            <div>
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                className={`no-underline transition-colors hover:text-[#6c63ff] ${
-                  isDark ? "text-white" : "text-[#868e96]"
-                }`}
-              >
-                {PROFILE.phone}
-              </a>
-            </div>
-            <div>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className={`no-underline transition-colors hover:text-[#6c63ff] ${
-                  isDark ? "text-white" : "text-[#868e96]"
-                }`}
-              >
-                {PROFILE.email}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="w-full max-w-md flex-1">
-          <DisplayLottie animationData={emailAnimation} />
-        </div>
-      </motion.div>
-
-      <p
-        className={`mt-10 text-center text-base ${
-          isDark ? "text-white/80" : "text-[#868e96]"
-        }`}
-      >
-        Made with ❤️ by {PROFILE.name}
+      <p className="mt-4 leading-relaxed">
+        {PROFILE.location} · {PROFILE.phone}. Built with Next.js, Tailwind CSS,
+        and Framer Motion. Press{" "}
+        <kbd className="rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">
+          ⌘K
+        </kbd>{" "}
+        anytime to navigate.
       </p>
-
-      {/* developerFolio TopButton */}
-      <a
-        href="#greeting"
-        aria-label="Scroll to top"
-        className="fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#55198b] text-white shadow-lg transition-colors hover:bg-black"
-      >
-        <ArrowUp className="h-5 w-5" />
-      </a>
     </footer>
   );
 }
