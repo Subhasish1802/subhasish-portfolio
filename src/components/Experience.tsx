@@ -1,84 +1,80 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
 
 export function Experience() {
   return (
     <section
       id="experience"
-      aria-label="Work experience"
-      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-32 lg:scroll-mt-24"
+      className="relative z-10 mx-auto max-w-6xl px-6 py-24 lg:pl-36 lg:pr-16"
     >
-      <div className="sticky top-0 z-20 -mx-6 mb-4 bg-[#0f172a]/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">
+      <div className="flex items-center gap-4">
+        <span className="h-[2px] w-16 bg-[#00e5ff]" />
+        <span className="font-mono text-sm font-bold uppercase tracking-widest text-[#00e5ff]">
           Experience
-        </h2>
+        </span>
       </div>
+      <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Work &amp; Open Source
+      </h2>
 
-      <ol className="group/list space-y-12">
-        {EXPERIENCES.map((item) => (
-          <li key={item.id}>
-            <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              {/* Hover card backdrop (Brittany Chiang signature) */}
-              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
-
-              <header className="z-10 mt-1 mb-2 font-mono text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {EXPERIENCES.map((item, idx) => (
+          <motion.article
+            key={item.id}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: idx * 0.08 }}
+            className="hamish-frame flex flex-col justify-between border border-white/10 bg-[#181818] p-6"
+          >
+            <div>
+              <span className="font-mono text-xs text-[#00e5ff]">
                 {item.period}
-              </header>
+              </span>
+              <h3 className="mt-2 text-xl font-bold text-white">{item.role}</h3>
+              <p className="mt-1 text-sm text-[#aaaaaa]">
+                {item.organization} · {item.location}
+              </p>
 
-              <div className="z-10 sm:col-span-6">
-                <h3 className="leading-snug font-medium text-slate-200">
-                  {item.link ? (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link inline-flex items-baseline text-base leading-tight font-medium text-slate-200 hover:text-teal-300 focus-visible:text-teal-300"
-                    >
-                      <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
-                      <span>
-                        {item.role} ·{" "}
-                        <span className="inline-block">
-                          {item.organization}
-                          <ArrowUpRight className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 motion-reduce:transition-none" />
-                        </span>
-                      </span>
-                    </a>
-                  ) : (
-                    <span className="text-base leading-tight font-medium text-slate-200">
-                      {item.role} · {item.organization}
-                    </span>
-                  )}
-                </h3>
-
-                <p className="mt-1 font-mono text-xs text-slate-500">
-                  {item.location}
-                </p>
-
-                <ul className="mt-3 space-y-2 text-sm leading-normal text-slate-400">
-                  {item.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-
-                <ul
-                  aria-label="Technologies used"
-                  className="mt-4 flex flex-wrap gap-1.5"
-                >
-                  {item.tags.map((tag) => (
-                    <li key={tag}>
-                      <div className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs leading-5 font-medium text-teal-300">
-                        {tag}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#cccccc]">
+                {item.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#00e5ff]" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </li>
+
+            <div className="mt-6 border-t border-white/10 pt-4">
+              <div className="flex flex-wrap gap-1.5">
+                {item.tags.slice(0, 4).map((tag) => (
+                  <span
+                    key={tag}
+                    className="bg-white/5 px-2 py-0.5 font-mono text-[11px] text-[#aaaaaa]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              {item.link && (
+                <a
+                  href={item.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#00e5ff] hover:underline"
+                >
+                  <span>{item.link.label}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+          </motion.article>
         ))}
-      </ol>
+      </div>
     </section>
   );
 }

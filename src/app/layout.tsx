@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -13,11 +14,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Subhasish Padhi — AI Engineer",
+  title: "Subhasish Padhi | AI Engineer + Developer",
   description:
-    "AI Engineer taking Generative AI from idea to production: Hybrid RAG platforms, governed multi-agent systems (LangGraph & IBM CUGA), and real-time Voice AI.",
+    "AI Engineer taking Generative AI solutions from idea to production — Hybrid RAG, governed multi-agent systems (LangGraph & IBM CUGA), and real-time Voice AI.",
   openGraph: {
-    title: "Subhasish Padhi — AI Engineer",
+    title: "Subhasish Padhi | AI Engineer + Developer",
     description:
       "Production RAG, governed multi-agent orchestration, and real-time multilingual Voice AI.",
     type: "website",
@@ -28,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
+      className={`${jakarta.variable} ${jetbrainsMono.variable} dark h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-[#0f172a] leading-relaxed text-slate-400 selection:bg-teal-300 selection:text-teal-900">
+      <body className="min-h-full bg-[#111111] text-[#cccccc] selection:bg-[#00e5ff] selection:text-[#111111]">
         {children}
       </body>
     </html>
