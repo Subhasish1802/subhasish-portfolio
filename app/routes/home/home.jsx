@@ -1,15 +1,8 @@
-import gamestackTexture2Large from '~/assets/gamestack-list-large.jpg';
-import gamestackTexture2Placeholder from '~/assets/gamestack-list-placeholder.jpg';
-import gamestackTexture2 from '~/assets/gamestack-list.jpg';
-import gamestackTextureLarge from '~/assets/gamestack-login-large.jpg';
-import gamestackTexturePlaceholder from '~/assets/gamestack-login-placeholder.jpg';
-import gamestackTexture from '~/assets/gamestack-login.jpg';
-import sliceTextureLarge from '~/assets/slice-app-large.jpg';
-import sliceTexturePlaceholder from '~/assets/slice-app-placeholder.jpg';
-import sliceTexture from '~/assets/slice-app.jpg';
-import sprTextureLarge from '~/assets/spr-lesson-builder-dark-large.jpg';
-import sprTexturePlaceholder from '~/assets/spr-lesson-builder-dark-placeholder.jpg';
-import sprTexture from '~/assets/spr-lesson-builder-dark.jpg';
+import eciScreen from '~/assets/eci-gpt-screen.jpg';
+import teamflowScreen from '~/assets/teamflow-screen.jpg';
+import krishiScreen from '~/assets/krishi-voice-screen.svg';
+import aibuddyScreen from '~/assets/aibuddy-ev-screen.svg';
+import nvidiaCertScreen from '~/assets/nvidia-cert-screen.svg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
@@ -112,8 +105,8 @@ export const Home = () => {
           alt: 'ECI-GPT Hybrid RAG Platform',
           textures: [
             {
-              srcSet: `${sprTexture} 1280w, ${sprTextureLarge} 2560w`,
-              placeholder: sprTexturePlaceholder,
+              srcSet: `${eciScreen} 1280w`,
+              placeholder: eciScreen,
             },
           ],
         }}
@@ -130,15 +123,15 @@ export const Home = () => {
         buttonLink="https://github.com/cuga-project/cuga-agent/pull/492"
         model={{
           type: 'phone',
-          alt: 'Multilingual & In-Car Voice AI Assistants',
+          alt: 'Krishi Saathi and AI Buddy Voice Assistants',
           textures: [
             {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
+              srcSet: `${krishiScreen} 375w`,
+              placeholder: krishiScreen,
             },
             {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
+              srcSet: `${aibuddyScreen} 375w`,
+              placeholder: aibuddyScreen,
             },
           ],
         }}
@@ -157,8 +150,8 @@ export const Home = () => {
           alt: 'TeamFlow Workspace Dashboard',
           textures: [
             {
-              srcSet: `${sliceTexture} 800w, ${sliceTextureLarge} 1920w`,
-              placeholder: sliceTexturePlaceholder,
+              srcSet: `${teamflowScreen} 1280w`,
+              placeholder: teamflowScreen,
             },
           ],
         }}
@@ -178,12 +171,12 @@ export const Home = () => {
           alt: 'NVIDIA Agentic AI Certificate',
           textures: [
             {
-              srcSet: `${gamestackTexture2} 375w, ${gamestackTexture2Large} 750w`,
-              placeholder: gamestackTexture2Placeholder,
+              srcSet: `${nvidiaCertScreen} 375w`,
+              placeholder: nvidiaCertScreen,
             },
             {
-              srcSet: `${gamestackTexture} 375w, ${gamestackTextureLarge} 750w`,
-              placeholder: gamestackTexturePlaceholder,
+              srcSet: `${nvidiaCertScreen} 375w`,
+              placeholder: nvidiaCertScreen,
             },
           ],
         }}

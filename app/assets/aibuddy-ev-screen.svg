@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 812" width="375" height="812">
+  <rect width="375" height="812" fill="#090d14"/>
+  <text x="28" y="72" fill="#00e5ff" font-family="monospace" font-size="13" font-weight="700">AI BUDDY · IN-CAR EV</text>
+  <text x="28" y="106" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700">Voice-First Co-Pilot</text>
+
+  <rect x="28" y="136" width="319" height="260" rx="14" fill="#111824" stroke="#223047"/>
+  <path d="M56 350 Q 140 240, 210 260 T 320 170" stroke="#00e5ff" stroke-width="4" fill="none"/>
+  <circle cx="56" cy="350" r="7" fill="#3fb950"/>
+  <circle cx="210" cy="260" r="7" fill="#ffb057"/>
+  <circle cx="320" cy="170" r="7" fill="#00e5ff"/>
+  <text x="48" y="170" fill="#8b949e" font-family="monospace" font-size="11">MAPMYINDIA GEOJSON ROUTE</text>
+  <text x="48" y="378" fill="#ffffff" font-family="sans-serif" font-size="13">2 Fast EV Chargers · Traffic Clear</text>
+
+  <rect x="28" y="420" width="319" height="120" rx="12" fill="#111824" stroke="#223047"/>
+  <text x="48" y="454" fill="#00e5ff" font-family="monospace" font-size="12">CHROMADB VEHICLE MANUAL</text>
+  <text x="48" y="484" fill="#ffffff" font-family="sans-serif" font-size="14">LangGraph ReAct Multi-Stop Flow</text>
+  <text x="48" y="512" fill="#8b949e" font-family="sans-serif" font-size="13">Parakeet ASR ↔ Magpie TTS</text>
+</svg>

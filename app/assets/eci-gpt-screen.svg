@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <rect width="1280" height="800" fill="#0d1117"/>
+  <rect x="0" y="0" width="260" height="800" fill="#11161f"/>
+  <rect x="260" y="0" width="1" height="800" fill="#212836"/>
+  <text x="32" y="52" fill="#00e5ff" font-family="monospace" font-size="18" font-weight="700">ECI-GPT // v2.4</text>
+  <text x="32" y="80" fill="#8b949e" font-family="sans-serif" font-size="13">Enterprise Hybrid RAG</text>
+  <rect x="28" y="116" width="204" height="38" rx="6" fill="#182232" stroke="#00e5ff" stroke-opacity="0.4"/>
+  <text x="44" y="140" fill="#ffffff" font-family="sans-serif" font-size="13">Chroma Dense + FTS5</text>
+  <rect x="28" y="168" width="204" height="38" rx="6" fill="#161b22"/>
+  <text x="44" y="192" fill="#8b949e" font-family="sans-serif" font-size="13">23,207 Doc Versions</text>
+  <rect x="28" y="220" width="204" height="38" rx="6" fill="#161b22"/>
+  <text x="44" y="244" fill="#8b949e" font-family="sans-serif" font-size="13">331,899 Searchable Units</text>
+  <rect x="28" y="272" width="204" height="38" rx="6" fill="#161b22"/>
+  <text x="44" y="296" fill="#8b949e" font-family="sans-serif" font-size="13">2,163 Official Links</text>
+
+  <rect x="304" y="36" width="932" height="56" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="328" y="70" fill="#e6edf3" font-family="sans-serif" font-size="16">Query: What is the EVM sealing protocol &amp; presiding officer checklist?</text>
+  <rect x="1100" y="48" width="120" height="32" rx="6" fill="#00e5ff"/>
+  <text x="1126" y="69" fill="#0d1117" font-family="monospace" font-size="13" font-weight="700">3.4s P95</text>
+
+  <rect x="304" y="120" width="932" height="380" rx="10" fill="#131922" stroke="#263042"/>
+  <text x="336" y="160" fill="#00e5ff" font-family="monospace" font-size="13">GROUNDED RESPONSE · SOURCE-CITED · NO-ANSWER FALLBACK ARMED</text>
+  <text x="336" y="205" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="600">1. Pre-Poll EVM &amp; VVPAT Sealing Protocol (Handbook p. 42–44)</text>
+  <text x="336" y="238" fill="#9da7b3" font-family="sans-serif" font-size="15">• Conduct mock poll with at least 50 votes; clear Control Unit memory and verify VVPAT drop box.</text>
+  <text x="336" y="268" fill="#9da7b3" font-family="sans-serif" font-size="15">• Apply Green Paper Seal, Pink Paper Seal, and Address Tag signed by polling agents.</text>
+  <text x="336" y="318" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="600">2. Verified Official Citations &amp; Table Relationships</text>
+  <rect x="336" y="340" width="420" height="120" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="356" y="372" fill="#00e5ff" font-family="monospace" font-size="13">[1] ECI_Presiding_Officer_2025.pdf · Page 42</text>
+  <text x="356" y="402" fill="#8b949e" font-family="sans-serif" font-size="13">Reranker Score: 0.96 · Semantic + Table Chunk</text>
+  <text x="356" y="432" fill="#3fb950" font-family="monospace" font-size="12">Deduplicated Corpus: 26,477 Unique Files</text>
+
+  <rect x="780" y="340" width="420" height="120" rx="8" fill="#0d1117" stroke="#30363d"/>
+  <text x="800" y="372" fill="#00e5ff" font-family="monospace" font-size="13">[2] Official ECI Circular Link #1842</text>
+  <text x="800" y="402" fill="#8b949e" font-family="sans-serif" font-size="13">OCR / Vision Verified · Scanned PDF Table</text>
+  <text x="800" y="432" fill="#3fb950" font-family="monospace" font-size="12">Feedback Loop: Helpful (98%) · Admin v2</text>
+
+  <rect x="304" y="530" width="295" height="220" rx="10" fill="#131922" stroke="#263042"/>
+  <text x="328" y="572" fill="#8b949e" font-family="monospace" font-size="12">INDEXED UNITS</text>
+  <text x="328" y="630" fill="#ffffff" font-family="monospace" font-size="38" font-weight="700">331,899</text>
+  <text x="328" y="670" fill="#00e5ff" font-family="sans-serif" font-size="14">Chroma + SQLite FTS5</text>
+
+  <rect x="622" y="530" width="295" height="220" rx="10" fill="#131922" stroke="#263042"/>
+  <text x="646" y="572" fill="#8b949e" font-family="monospace" font-size="12">CORPUS DEDUPLICATION</text>
+  <text x="646" y="630" fill="#ffffff" font-family="monospace" font-size="38" font-weight="700">26,477</text>
+  <text x="646" y="670" fill="#00e5ff" font-family="sans-serif" font-size="14">From 35,830 Raw Files</text>
+
+  <rect x="940" y="530" width="296" height="220" rx="10" fill="#131922" stroke="#263042"/>
+  <text x="964" y="572" fill="#8b949e" font-family="monospace" font-size="12">RESPONSE LATENCY</text>
+  <text x="964" y="630" fill="#3fb950" font-family="monospace" font-size="38" font-weight="700">&lt; 5.0s</text>
+  <text x="964" y="670" fill="#00e5ff" font-family="sans-serif" font-size="14">20 ECI Officials Active</text>
+</svg>
