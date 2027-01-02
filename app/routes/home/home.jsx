@@ -145,8 +145,8 @@ export const Home = () => {
         index={3}
         title="TeamFlow — AI Team & Project Workspace"
         description="Full-stack multi-tenant workspace with password-protected onboarding, 6-role RBAC permission simulator, ⌘K search, workload/delivery analytics, and an isolated Neon DB Portfolio Demo Sandbox."
-        buttonText="Visit TeamFlow"
-        buttonLink="https://teamflow-ai-navy.vercel.app/"
+        buttonText="View case study"
+        buttonLink="/projects/teamflow"
         model={{
           type: 'laptop',
           alt: 'TeamFlow Workspace Dashboard',
