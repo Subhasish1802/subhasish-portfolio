@@ -6,6 +6,7 @@ import nvidiaCertScreen from '~/assets/nvidia-cert-screen.svg';
 import { Footer } from '~/components/footer';
 import { baseMeta } from '~/utils/meta';
 import { Intro } from './intro';
+import { Experience } from './experience';
 import { Profile } from './profile';
 import { ProjectSummary } from './project-summary';
 import { useEffect, useRef, useState } from 'react';
@@ -46,10 +47,11 @@ export const Home = () => {
   const projectTwo = useRef();
   const projectThree = useRef();
   const projectFour = useRef();
+  const experience = useRef();
   const details = useRef();
 
   useEffect(() => {
-    const sections = [intro, projectOne, projectTwo, projectThree, projectFour, details];
+    const sections = [intro, projectOne, projectTwo, projectThree, projectFour, experience, details];
 
     const sectionObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -98,8 +100,8 @@ export const Home = () => {
         index={1}
         title="ECI Knowledge Platform (ECI-GPT)"
         description="Enterprise hybrid RAG platform built end to end for 20 Election Commission officials — 331,899 searchable units across 23,207 document versions with sub-5s source-cited answers."
-        buttonText="View TeamFlow Live"
-        buttonLink="https://teamflow-ai-navy.vercel.app/"
+        buttonText="View case study"
+        buttonLink="/projects/eci-gpt"
         model={{
           type: 'laptop',
           alt: 'ECI-GPT Hybrid RAG Platform',
@@ -119,8 +121,8 @@ export const Home = () => {
         index={2}
         title="Krishi Saathi & AI Buddy"
         description="Governed English/Telugu agricultural AI assistant using IBM CUGA (12 policies, 5 typed contracts) and an in-car voice-first EV assistant with Parakeet ASR, Magpie TTS & MapmyIndia GeoJSON."
-        buttonText="View IBM CUGA PR #492"
-        buttonLink="https://github.com/cuga-project/cuga-agent/pull/492"
+        buttonText="View case study"
+        buttonLink="/projects/krishi-saathi"
         model={{
           type: 'phone',
           alt: 'Krishi Saathi and AI Buddy Voice Assistants',
@@ -180,6 +182,11 @@ export const Home = () => {
             },
           ],
         }}
+      />
+      <Experience
+        sectionRef={experience}
+        visible={visibleSections.includes(experience.current)}
+        id="experience"
       />
       <Profile
         sectionRef={details}

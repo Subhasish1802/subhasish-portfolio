@@ -6,6 +6,10 @@ export const navLinks = [
     pathname: '/#project-1',
   },
   {
+    label: 'Experience',
+    pathname: '/#experience',
+  },
+  {
     label: 'Details',
     pathname: '/#details',
   },
@@ -21,8 +25,18 @@ export const navLinks = [
 
 export const socialLinks = [
   {
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/subhasish-padhi-791190314',
+    icon: 'linkedin',
+  },
+  {
     label: 'Github',
     url: `https://github.com/${config.github}`,
     icon: 'github',
+  },
+  {
+    label: 'Email',
+    url: 'mailto:subhasish1802@gmail.com',
+    icon: 'mail',
   },
 ];

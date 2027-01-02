@@ -1,0 +1,130 @@
+.trigger {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--backgroundLight);
+  color: var(--textTitle);
+  border: 1px solid color-mix(in lab, var(--primary) 50%, transparent);
+  font-family: var(--monoFontStack);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+}
+
+.kbd {
+  padding: 2px 6px;
+  background: color-mix(in lab, var(--primary) 16%, transparent);
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 16px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 620px;
+  background: var(--background);
+  border: 1px solid color-mix(in lab, var(--text) 18%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+}
+
+.prompt {
+  font-family: var(--monoFontStack);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--textTitle);
+  font-size: 15px;
+  outline: none;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid color-mix(in lab, var(--text) 20%, transparent);
+  color: var(--textLight);
+  font-family: var(--monoFontStack);
+  font-size: 11px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid color-mix(in lab, var(--text) 10%, transparent);
+}
+
+.chip {
+  background: var(--backgroundLight);
+  border: 1px solid color-mix(in lab, var(--text) 14%, transparent);
+  color: var(--textBody);
+  font-family: var(--monoFontStack);
+  font-size: 11px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+.body {
+  padding: 18px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.answer {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--textBody);
+  white-space: pre-wrap;
+}
+
+.citation {
+  margin-top: 12px;
+  font-family: var(--monoFontStack);
+  font-size: 11px;
+  color: var(--primary);
+}
