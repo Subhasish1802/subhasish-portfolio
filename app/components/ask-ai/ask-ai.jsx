@@ -32,7 +32,7 @@ const KNOWLEDGE = [
     keywords: ['teamflow', 'workspace', 'neon', 'rbac', 'sandbox'],
     answer:
       'Full-stack team & project workspace deployed at teamflow-ai-navy.vercel.app featuring password-protected onboarding, an isolated in-memory Portfolio Demo Sandbox alongside live Neon DB, 6-role RBAC permission simulator, ⌘K search, and workload/delivery analytics.',
-    source: 'Source: https://teamflow-ai-navy.vercel.app/',
+    source: 'Source: /projects/teamflow · https://teamflow-ai-navy.vercel.app/',
   },
   {
     id: 'cert',
@@ -47,8 +47,10 @@ const KNOWLEDGE = [
 export const AskAi = () => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(KNOWLEDGE[0]);
+  const [answerText, setAnswerText] = useState(KNOWLEDGE[0].answer);
+  const [sourceText, setSourceText] = useState(KNOWLEDGE[0].source);
   const [streamed, setStreamed] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const onKeyDown = e => {
@@ -64,25 +66,54 @@ export const AskAi = () => {
   }, []);
 
   useEffect(() => {
-    if (!open || !selected) return;
+    if (!open || !answerText) return;
     setStreamed('');
     let i = 0;
-    const text = selected.answer;
     const timer = setInterval(() => {
-      i += 4;
-      setStreamed(text.slice(0, i));
-      if (i >= text.length) clearInterval(timer);
-    }, 16);
+      i += 5;
+      setStreamed(answerText.slice(0, i));
+      if (i >= answerText.length) clearInterval(timer);
+    }, 14);
     return () => clearInterval(timer);
-  }, [open, selected]);
+  }, [open, answerText]);
 
-  const handleQuery = value => {
-    setQuery(value);
-    const lower = value.toLowerCase();
-    const match = KNOWLEDGE.find(item =>
-      item.keywords.some(kw => lower.includes(kw))
-    );
-    if (match) setSelected(match);
+  const askGemini = async question => {
+    const trimmed = question.trim();
+    if (!trimmed) return;
+
+    setLoading(true);
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmed }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.answer) {
+          setAnswerText(data.answer);
+          setSourceText('Powered by Gemini 2.5 Flash · Grounded in Subhasish’s Resume');
+          setLoading(false);
+          return;
+        }
+      }
+    } catch {
+      // Fallback to local grounded knowledge below
+    }
+
+    const lower = trimmed.toLowerCase();
+    const match =
+      KNOWLEDGE.find(item => item.keywords.some(kw => lower.includes(kw))) ||
+      KNOWLEDGE[0];
+    setAnswerText(match.answer);
+    setSourceText(match.source);
+    setLoading(false);
+  };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    askGemini(query);
   };
 
   return (
@@ -106,14 +137,14 @@ export const AskAi = () => {
           aria-label="Ask Subhasish AI Assistant"
         >
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
-            <div className={styles.header}>
+            <form className={styles.header} onSubmit={handleSubmit}>
               <span className={styles.prompt}>&gt;_</span>
               <input
                 autoFocus
                 className={styles.input}
                 value={query}
-                onChange={e => handleQuery(e.target.value)}
-                placeholder="Ask about ECI-GPT, IBM CUGA PR #492, Voice AI, TeamFlow..."
+                onChange={e => setQuery(e.target.value)}
+                placeholder="Ask anything about Subhasish (press Enter)..."
               />
               <button
                 type="button"
@@ -122,7 +153,7 @@ export const AskAi = () => {
               >
                 ESC
               </button>
-            </div>
+            </form>
 
             <div className={styles.chips}>
               {KNOWLEDGE.map(item => (
@@ -132,7 +163,8 @@ export const AskAi = () => {
                   className={styles.chip}
                   onClick={() => {
                     setQuery(item.chip);
-                    setSelected(item);
+                    setAnswerText(item.answer);
+                    setSourceText(item.source);
                   }}
                 >
                   {item.chip}
@@ -141,8 +173,10 @@ export const AskAi = () => {
             </div>
 
             <div className={styles.body}>
-              <p className={styles.answer}>{streamed}</p>
-              <p className={styles.citation}>{selected.source}</p>
+              <p className={styles.answer}>
+                {loading ? 'Thinking with Gemini...' : streamed}
+              </p>
+              <p className={styles.citation}>{sourceText}</p>
             </div>
           </div>
         </div>
