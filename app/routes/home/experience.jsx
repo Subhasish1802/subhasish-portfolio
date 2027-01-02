@@ -35,33 +35,49 @@ const WORK_EXPERIENCE = [
 ];
 
 const STACK_ITEMS = [
+  { name: 'Generative AI', group: 'AI & Agents', short: 'AI' },
+  { name: 'LLMs', group: 'AI & Agents', short: 'AI' },
   { name: 'LangGraph', group: 'AI & Agents', short: 'AG' },
-  { name: 'IBM CUGA', group: 'AI & Agents', short: 'AG' },
   { name: 'LangChain', group: 'AI & Agents', short: 'AG' },
-  { name: 'ReAct Agents', group: 'AI & Agents', short: 'AG' },
-  { name: 'Multi-Agent', group: 'AI & Agents', short: 'AG' },
-  { name: 'Generative AI', group: 'AI & Agents', short: 'AG' },
+  { name: 'ReAct', group: 'AI & Agents', short: 'AG' },
+  { name: 'IBM CUGA', group: 'AI & Agents', short: 'AG' },
+  { name: 'Multi-Agent Orchestration', group: 'AI & Agents', short: 'AG' },
+  { name: 'Prompt Engineering', group: 'AI & Agents', short: 'AI' },
+
   { name: 'ChromaDB', group: 'RAG & Data', short: 'DB' },
   { name: 'Neo4j', group: 'RAG & Data', short: 'DB' },
   { name: 'SQLite FTS5', group: 'RAG & Data', short: 'DB' },
+  { name: 'Embeddings', group: 'RAG & Data', short: 'RAG' },
   { name: 'Hybrid Retrieval', group: 'RAG & Data', short: 'RAG' },
   { name: 'Reranking', group: 'RAG & Data', short: 'RAG' },
-  { name: 'MongoDB / MySQL', group: 'RAG & Data', short: 'DB' },
+  { name: 'Document Chunking', group: 'RAG & Data', short: 'RAG' },
+  { name: 'MongoDB', group: 'RAG & Data', short: 'DB' },
+  { name: 'MySQL', group: 'RAG & Data', short: 'DB' },
+  { name: 'SQLAlchemy', group: 'RAG & Data', short: 'ORM' },
+
   { name: 'Python', group: 'Backend & Voice', short: 'BE' },
   { name: 'FastAPI', group: 'Backend & Voice', short: 'BE' },
+  { name: 'REST', group: 'Backend & Voice', short: 'API' },
   { name: 'WebSocket', group: 'Backend & Voice', short: 'IO' },
+  { name: 'Uvicorn', group: 'Backend & Voice', short: 'ASGI' },
   { name: 'Parakeet ASR', group: 'Backend & Voice', short: 'VOX' },
   { name: 'Magpie TTS', group: 'Backend & Voice', short: 'VOX' },
   { name: 'GeoJSON', group: 'Backend & Voice', short: 'MAP' },
-  { name: 'Pydantic', group: 'Quality & Tracing', short: 'QA' },
-  { name: 'Langfuse', group: 'Quality & Tracing', short: 'OBS' },
-  { name: 'OpenTelemetry', group: 'Quality & Tracing', short: 'OBS' },
-  { name: 'Regression Tests', group: 'Quality & Tracing', short: 'QA' },
-  { name: 'Git / GitHub', group: 'Quality & Tracing', short: 'DEV' },
-  { name: 'Next.js / Remix', group: 'Quality & Tracing', short: 'UI' },
+
+  { name: 'Pydantic', group: 'Quality & Observability', short: 'QA' },
+  { name: 'Langfuse', group: 'Quality & Observability', short: 'OBS' },
+  { name: 'OpenTelemetry', group: 'Quality & Observability', short: 'OBS' },
+  { name: 'Regression Testing', group: 'Quality & Observability', short: 'QA' },
+  { name: 'Git / GitHub', group: 'Quality & Observability', short: 'DEV' },
 ];
 
-const CATEGORIES = ['All', 'AI & Agents', 'RAG & Data', 'Backend & Voice', 'Quality & Tracing'];
+const CATEGORIES = [
+  'All',
+  'AI & Agents',
+  'RAG & Data',
+  'Backend & Voice',
+  'Quality & Observability',
+];
 
 export const Experience = ({ id, visible, sectionRef }) => {
   const [focused, setFocused] = useState(false);
