@@ -8,7 +8,7 @@ import { Transition } from '~/components/transition';
 import { useState } from 'react';
 import styles from './experience.module.css';
 
-const EXPERIENCE_ITEMS = [
+const WORK_EXPERIENCE = [
   {
     period: 'APR 2025 — PRESENT',
     role: 'AI Engineer',
@@ -21,7 +21,7 @@ const EXPERIENCE_ITEMS = [
   },
   {
     period: '2026 · OPEN SOURCE',
-    role: 'Contributor',
+    role: 'Open-Source Contributor',
     org: 'IBM CUGA Agent SDK',
     bullets: [
       'Implemented typed, ordered policy observability across LangGraph subgraphs, tool approval/denial, streaming, output formatting, and multi-agent delegation.',
@@ -32,43 +32,46 @@ const EXPERIENCE_ITEMS = [
       href: 'https://github.com/cuga-project/cuga-agent/pull/492',
     },
   },
-  {
-    period: '2020 — 2024',
-    role: 'BTech, Computer Science',
-    org: 'NIST, Berhampur',
-    bullets: [
-      'Bachelor of Technology in Computer Science and Engineering.',
-      'NVIDIA Certified in Building Agentic AI Applications with Large Language Models (Dec 2026).',
-    ],
-    link: {
-      label: 'View NVIDIA Certificate',
-      href: 'https://drive.google.com/file/d/1fOiRObLzmApP9z7P3v1hWCMGtijFee8I/view?usp=sharing',
-    },
-  },
 ];
 
-const SKILL_GROUPS = [
-  {
-    title: 'AI & Agents',
-    items: 'Generative AI · LLMs · LangGraph · LangChain · ReAct · IBM CUGA · Multi-Agent Orchestration',
-  },
-  {
-    title: 'RAG & Data',
-    items: 'ChromaDB · Neo4j · SQLite FTS5 · Hybrid Retrieval · Reranking · Semantic Chunking · MongoDB · MySQL',
-  },
-  {
-    title: 'Backend & Voice',
-    items: 'Python · FastAPI · REST · WebSocket · Uvicorn · Parakeet ASR · Magpie TTS · GeoJSON',
-  },
-  {
-    title: 'Quality & Tracing',
-    items: 'Pydantic · Langfuse · OpenTelemetry · Regression Testing · Git / GitHub · Next.js · Remix',
-  },
+const STACK_ITEMS = [
+  { name: 'LangGraph', group: 'AI & Agents', short: 'AG' },
+  { name: 'IBM CUGA', group: 'AI & Agents', short: 'AG' },
+  { name: 'LangChain', group: 'AI & Agents', short: 'AG' },
+  { name: 'ReAct Agents', group: 'AI & Agents', short: 'AG' },
+  { name: 'Multi-Agent', group: 'AI & Agents', short: 'AG' },
+  { name: 'Generative AI', group: 'AI & Agents', short: 'AG' },
+  { name: 'ChromaDB', group: 'RAG & Data', short: 'DB' },
+  { name: 'Neo4j', group: 'RAG & Data', short: 'DB' },
+  { name: 'SQLite FTS5', group: 'RAG & Data', short: 'DB' },
+  { name: 'Hybrid Retrieval', group: 'RAG & Data', short: 'RAG' },
+  { name: 'Reranking', group: 'RAG & Data', short: 'RAG' },
+  { name: 'MongoDB / MySQL', group: 'RAG & Data', short: 'DB' },
+  { name: 'Python', group: 'Backend & Voice', short: 'BE' },
+  { name: 'FastAPI', group: 'Backend & Voice', short: 'BE' },
+  { name: 'WebSocket', group: 'Backend & Voice', short: 'IO' },
+  { name: 'Parakeet ASR', group: 'Backend & Voice', short: 'VOX' },
+  { name: 'Magpie TTS', group: 'Backend & Voice', short: 'VOX' },
+  { name: 'GeoJSON', group: 'Backend & Voice', short: 'MAP' },
+  { name: 'Pydantic', group: 'Quality & Tracing', short: 'QA' },
+  { name: 'Langfuse', group: 'Quality & Tracing', short: 'OBS' },
+  { name: 'OpenTelemetry', group: 'Quality & Tracing', short: 'OBS' },
+  { name: 'Regression Tests', group: 'Quality & Tracing', short: 'QA' },
+  { name: 'Git / GitHub', group: 'Quality & Tracing', short: 'DEV' },
+  { name: 'Next.js / Remix', group: 'Quality & Tracing', short: 'UI' },
 ];
+
+const CATEGORIES = ['All', 'AI & Agents', 'RAG & Data', 'Backend & Voice', 'Quality & Tracing'];
 
 export const Experience = ({ id, visible, sectionRef }) => {
   const [focused, setFocused] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
   const titleId = `${id}-title`;
+
+  const visibleStack =
+    activeCategory === 'All'
+      ? STACK_ITEMS
+      : STACK_ITEMS.filter(item => item.group === activeCategory);
 
   return (
     <Section
@@ -93,7 +96,7 @@ export const Experience = ({ id, visible, sectionRef }) => {
                   collapseDelay={600}
                 />
                 <div className={styles.tagText} data-visible={isVisible}>
-                  Track Record
+                  Work &amp; Open Source
                 </div>
               </div>
               <Heading
@@ -102,12 +105,13 @@ export const Experience = ({ id, visible, sectionRef }) => {
                 level={3}
                 id={titleId}
               >
-                <DecoderText text="Experience & Stack" start={isVisible} delay={300} />
+                <DecoderText text="Experience" start={isVisible} delay={300} />
               </Heading>
             </div>
 
+            {/* Work Experience & Open Source */}
             <div className={styles.grid}>
-              {EXPERIENCE_ITEMS.map((item, idx) => (
+              {WORK_EXPERIENCE.map((item, idx) => (
                 <article
                   key={item.role + item.org}
                   className={styles.card}
@@ -135,13 +139,64 @@ export const Experience = ({ id, visible, sectionRef }) => {
               ))}
             </div>
 
-            <div className={styles.skillsWrap}>
-              {SKILL_GROUPS.map(group => (
-                <div key={group.title}>
-                  <div className={styles.skillGroupTitle}>{group.title}</div>
-                  <p className={styles.skillList}>{group.items}</p>
+            {/* Separate Education & Certification */}
+            <div className={styles.eduSection}>
+              <div className={styles.subHeading}>Education &amp; Certification</div>
+              <div className={styles.eduGrid}>
+                <div className={styles.eduCard}>
+                  <div className={styles.period}>2020 — 2024 · EDUCATION</div>
+                  <div className={styles.eduTitle}>
+                    BTech, Computer Science and Engineering
+                  </div>
+                  <div className={styles.eduMeta}>NIST, Berhampur</div>
                 </div>
-              ))}
+                <div className={styles.eduCard}>
+                  <div className={styles.period}>DEC 2026 · CERTIFICATION</div>
+                  <div className={styles.eduTitle}>
+                    Building Agentic AI Applications with LLMs
+                  </div>
+                  <div className={styles.eduMeta}>
+                    NVIDIA · ID: Dnd4d4A3QbGU0EpxYwlxYg ·{' '}
+                    <Link href="https://drive.google.com/file/d/1fOiRObLzmApP9z7P3v1hWCMGtijFee8I/view?usp=sharing">
+                      View PDF
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Tech Stack */}
+            <div className={styles.stackSection}>
+              <div className={styles.stackHeader}>
+                <div className={styles.subHeading} style={{ marginBottom: 0 }}>
+                  Technical Stack
+                </div>
+                <div className={styles.tabs} role="tablist" aria-label="Tech stack filter">
+                  {CATEGORIES.map(cat => (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeCategory === cat}
+                      data-active={activeCategory === cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={styles.tab}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={styles.chipGrid}>
+                {visibleStack.map(skill => (
+                  <div key={skill.name} className={styles.chip}>
+                    <span className={styles.chipDot} />
+                    <span className={styles.chipName}>{skill.name}</span>
+                    <span className={styles.chipCat}>{skill.short}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}
